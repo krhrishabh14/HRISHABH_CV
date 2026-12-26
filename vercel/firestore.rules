@@ -8,7 +8,8 @@ service cloud.firestore {
         request.resource.data.email is string &&
         request.resource.data.message is string;
       
-      allow read: if true;
+      // Messages hold visitor names and emails: read them in the Firebase console only
+      allow read: if false;
       allow update, delete: if false;
     }
 
