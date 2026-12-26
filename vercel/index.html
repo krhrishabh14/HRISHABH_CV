@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
       content="Portfolio of Hrishabh Kumar: B.Tech ECE (AI &amp; ML) student building CUDA GPU kernels, Linux kernel drivers, RISC-V RTL, and applied/edge AI pipelines."
     />
     <meta name="author" content="Hrishabh Kumar" />
-    <meta name="theme-color" content="#fbfbf9" id="meta-theme-color" />
+    <meta name="theme-color" content="#412653" id="meta-theme-color" />
     <link rel="canonical" href="https://hrishabhfoliovercel.vercel.app/" />
 
     <!-- Open Graph / Social Sharing -->
@@ -29,11 +29,11 @@
     />
     <meta name="twitter:image" content="https://hrishabhfoliovercel.vercel.app/image.jpg" />
 
-    <!-- Inline Gold Monogram Favicon -->
+    <!-- Inline Monogram Favicon -->
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e0e0e' stroke='%23c5a059' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23d4af37' text-anchor='middle' letter-spacing='1'%3EHK%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23412653' stroke='%23d174d2' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3EHK%3C/text%3E%3C/svg%3E"
     />
 
     <!-- Fonts -->
@@ -51,22 +51,22 @@
           var saved = localStorage.getItem('portfolio_theme');
           var root = document.documentElement;
           var meta = document.getElementById('meta-theme-color');
-          if (saved === 'dark') {
-            root.classList.add('dark');
-            root.classList.remove('light');
-            root.style.colorScheme = 'dark';
-            if (meta) meta.setAttribute('content', '#070707');
-          } else {
+          if (saved === 'light') {
             root.classList.remove('dark');
             root.classList.add('light');
             root.style.colorScheme = 'light';
-            if (meta) meta.setAttribute('content', '#fbfbf9');
+            if (meta) meta.setAttribute('content', '#f8f5fa');
+          } else {
+            root.classList.add('dark');
+            root.classList.remove('light');
+            root.style.colorScheme = 'dark';
+            if (meta) meta.setAttribute('content', '#412653');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#fbfbf9] dark:bg-[#070707] text-[#0a0a0a] dark:text-[#f5f5f5] antialiased selection:bg-[#c5a059]/25 dark:selection:bg-[#d4af37]/35 selection:text-[#684c10] dark:selection:text-[#f7e7b4] overflow-x-hidden">
+  <body class="bg-[#f8f5fa] dark:bg-[#412653] text-[#412653] dark:text-[#ffffff] antialiased selection:bg-[#d174d2]/30 selection:text-[#ffffff] overflow-x-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

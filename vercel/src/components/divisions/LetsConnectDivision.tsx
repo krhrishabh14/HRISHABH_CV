@@ -158,7 +158,7 @@ export const LetsConnectDivision: React.FC = () => {
         particleCount: 50,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#b89047', '#c5a059', '#10b981'],
+        colors: ['#d174d2', '#e0563f', '#3f567f', '#412653'],
       });
     } catch (err) {
       console.warn('Firestore inquiry save failed:', err);
@@ -225,7 +225,7 @@ export const LetsConnectDivision: React.FC = () => {
         particleCount: 40,
         spread: 60,
         origin: { y: 0.5 },
-        colors: ['#b89047', '#c5a059', '#d4af37'],
+        colors: ['#d174d2', '#e0563f', '#3f567f', '#412653'],
       });
 
       if (closeModalTimerRef.current) window.clearTimeout(closeModalTimerRef.current);
@@ -283,25 +283,25 @@ END:VCARD`;
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           {/* Left column: Direct Contact Cards */}
           <div className="lg:col-span-5 space-y-3.5">
-            <div className="p-4 md:p-5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] space-y-3 shadow-xs">
-              <h4 className="text-[10px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.22em] flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+            <div className="p-4 md:p-5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 space-y-3 shadow-xs">
+              <h4 className="text-[10px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.22em] flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
                 <span>Direct Channels</span>
               </h4>
 
               {/* Phone Card */}
-              <div className="p-3 rounded-lg bg-white dark:bg-[#1e1e1e] border border-[#e8dfcf] dark:border-[#2a261c] flex items-center justify-between gap-3 shadow-xs">
+              <div className="p-3 rounded-lg bg-white dark:bg-[#3f567f] border border-[#dfd2e8] dark:border-white/20 flex items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[#faf8f2] dark:bg-[#282828] border border-[#c5a059]/50 dark:border-[#d4af37]/50 text-[#8c6b23] dark:text-[#d4af37] flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#f5f1f8] dark:bg-[#4a6390] border border-[#d174d2]/50 dark:border-[#d174d2]/50 text-[#412653] dark:text-[#d174d2] flex items-center justify-center flex-shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[9px] text-[#5f5f5f] dark:text-[#9ca3af] uppercase tracking-wider font-semibold block">
+                    <span className="text-[9px] text-[#3f567f] dark:text-[#9ca3af] uppercase tracking-wider font-semibold block">
                       Phone (Direct / WhatsApp)
                     </span>
                     <a
                       href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-                      className="text-xs font-mono font-bold text-[#0a0a0a] dark:text-[#f5f5f5] hover:text-[#8c6b23] dark:hover:text-[#d4af37] transition-colors truncate block"
+                      className="text-xs font-mono font-bold text-[#412653] dark:text-[#ffffff] hover:text-[#412653] dark:hover:text-[#d174d2] transition-colors truncate block"
                     >
                       {profile.phone}
                     </a>
@@ -310,7 +310,7 @@ END:VCARD`;
                 <button
                   type="button"
                   onClick={() => handleCopy(profile.phone, 'phone')}
-                  className="p-1.5 rounded-lg bg-[#faf8f2] dark:bg-[#282828] hover:bg-[#f5eedf] dark:hover:bg-[#333333] text-[#555555] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#3a3528] transition-colors cursor-pointer shadow-xs"
+                  className="p-1.5 rounded-lg bg-[#f5f1f8] dark:bg-[#4a6390] hover:bg-[#ecdff3] dark:hover:bg-[#3f567f] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/25 transition-colors cursor-pointer shadow-xs"
                   title={copiedField === 'phone' ? 'Copied!' : 'Copy phone'}
                   aria-label="Copy phone number"
                 >
@@ -323,18 +323,18 @@ END:VCARD`;
               </div>
 
               {/* Email Card */}
-              <div className="p-3 rounded-lg bg-white dark:bg-[#1e1e1e] border border-[#e8dfcf] dark:border-[#2a261c] flex items-center justify-between gap-3 shadow-xs">
+              <div className="p-3 rounded-lg bg-white dark:bg-[#3f567f] border border-[#dfd2e8] dark:border-white/20 flex items-center justify-between gap-3 shadow-xs">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[#faf8f2] dark:bg-[#282828] border border-[#c5a059]/50 dark:border-[#d4af37]/50 text-[#8c6b23] dark:text-[#d4af37] flex items-center justify-center flex-shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#f5f1f8] dark:bg-[#4a6390] border border-[#d174d2]/50 dark:border-[#d174d2]/50 text-[#412653] dark:text-[#d174d2] flex items-center justify-center flex-shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[9px] text-[#5f5f5f] dark:text-[#9ca3af] uppercase tracking-wider font-semibold block">
+                    <span className="text-[9px] text-[#3f567f] dark:text-[#9ca3af] uppercase tracking-wider font-semibold block">
                       Email Address
                     </span>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="text-xs font-mono font-bold text-[#0a0a0a] dark:text-[#f5f5f5] hover:text-[#8c6b23] dark:hover:text-[#d4af37] transition-colors truncate block"
+                      className="text-xs font-mono font-bold text-[#412653] dark:text-[#ffffff] hover:text-[#412653] dark:hover:text-[#d174d2] transition-colors truncate block"
                     >
                       {profile.email}
                     </a>
@@ -343,7 +343,7 @@ END:VCARD`;
                 <button
                   type="button"
                   onClick={() => handleCopy(profile.email, 'email')}
-                  className="p-1.5 rounded-lg bg-[#faf8f2] dark:bg-[#282828] hover:bg-[#f5eedf] dark:hover:bg-[#333333] text-[#555555] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#3a3528] transition-colors cursor-pointer shadow-xs"
+                  className="p-1.5 rounded-lg bg-[#f5f1f8] dark:bg-[#4a6390] hover:bg-[#ecdff3] dark:hover:bg-[#3f567f] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/25 transition-colors cursor-pointer shadow-xs"
                   title={copiedField === 'email' ? 'Copied!' : 'Copy email'}
                   aria-label="Copy email address"
                 >
@@ -359,19 +359,19 @@ END:VCARD`;
               <button
                 type="button"
                 onClick={downloadVCard}
-                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white dark:bg-[#1e1e1e] hover:bg-[#fcf9f4] dark:hover:bg-[#282828] border-2 border-[#c5a059]/60 dark:border-[#d4af37]/50 hover:border-[#8c6b23] dark:hover:border-[#d4af37] text-[#0a0a0a] dark:text-[#f5f5f5] font-bold transition-all active:scale-95 cursor-pointer uppercase tracking-[0.15em] text-[10px] shadow-xs"
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white dark:bg-[#3f567f] hover:bg-[#fcf9f4] dark:hover:bg-[#3b294f] border-2 border-[#d174d2]/60 dark:border-[#d174d2]/50 hover:border-[#412653] dark:hover:border-[#d174d2] text-[#412653] dark:text-[#ffffff] font-bold transition-all active:scale-95 cursor-pointer uppercase tracking-[0.15em] text-[10px] shadow-xs"
               >
-                <Download className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+                <Download className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
                 <span>Save Contact Card (.vcf)</span>
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] text-xs text-[#555555] dark:text-[#a0a0a0] space-y-1.5 font-normal shadow-xs">
-              <p className="text-[11px] text-[#555555] dark:text-[#a8a8a8]">
+            <div className="p-3.5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 text-xs text-[#3f567f] dark:text-white/80 space-y-1.5 font-normal shadow-xs">
+              <p className="text-[11px] text-[#3f567f] dark:text-white/80">
                 Open to internships and project collaboration.
               </p>
-              <div className="flex items-center gap-1.5 text-[10px] text-[#8c6b23] dark:text-[#d4af37] font-mono font-bold">
-                <Database className="w-3 h-3 text-[#8c6b23] dark:text-[#d4af37]" />
+              <div className="flex items-center gap-1.5 text-[10px] text-[#412653] dark:text-[#d174d2] font-mono font-bold">
+                <Database className="w-3 h-3 text-[#412653] dark:text-[#d174d2]" />
                 <span>Backed by Firebase Firestore</span>
               </div>
             </div>
@@ -382,14 +382,14 @@ END:VCARD`;
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-4 md:p-5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] space-y-3.5 shadow-xs"
+              className="p-4 md:p-5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 space-y-3.5 shadow-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h4 className="text-[10px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.22em] flex items-center gap-2">
-                  <MessageSquare className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+                <h4 className="text-[10px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.22em] flex items-center gap-2">
+                  <MessageSquare className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
                   <span>Send a Message</span>
                 </h4>
-                <span className="text-[10px] font-mono text-[#8c6b23] dark:text-[#d4af37] flex items-center gap-1.5 font-bold">
+                <span className="text-[10px] font-mono text-[#412653] dark:text-[#d174d2] flex items-center gap-1.5 font-bold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>Open for Inquiries</span>
                 </span>
@@ -410,7 +410,7 @@ END:VCARD`;
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-name"
-                    className="text-[9px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.18em] block"
+                    className="text-[9px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.18em] block"
                   >
                     Your Name *
                   </label>
@@ -422,14 +422,14 @@ END:VCARD`;
                     placeholder="Your name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-white dark:bg-[#1c1c1c] border border-[#e8dfcf] dark:border-[#2a261c] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af] transition-colors shadow-xs"
+                    className="w-full bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af] transition-colors shadow-xs"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="contact-email"
-                    className="text-[9px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.18em] block"
+                    className="text-[9px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.18em] block"
                   >
                     Your Email *
                   </label>
@@ -441,7 +441,7 @@ END:VCARD`;
                     placeholder="you@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-white dark:bg-[#1c1c1c] border border-[#e8dfcf] dark:border-[#2a261c] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af] transition-colors shadow-xs"
+                    className="w-full bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af] transition-colors shadow-xs"
                   />
                 </div>
               </div>
@@ -449,7 +449,7 @@ END:VCARD`;
               <div className="space-y-1">
                 <label
                   htmlFor="contact-topic"
-                  className="text-[9px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.18em] block"
+                  className="text-[9px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.18em] block"
                 >
                   Subject / Topic
                 </label>
@@ -457,10 +457,10 @@ END:VCARD`;
                   id="contact-topic"
                   value={formData.topic}
                   onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                  className="w-full bg-white dark:bg-[#1c1c1c] border border-[#e8dfcf] dark:border-[#2a261c] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#0a0a0a] dark:text-[#ffffff] transition-colors shadow-xs"
+                  className="w-full bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#412653] dark:text-[#ffffff] transition-colors shadow-xs"
                 >
                   {topics.map((t) => (
-                    <option key={t} value={t} className="bg-white dark:bg-[#1c1c1c] text-[#0a0a0a] dark:text-[#ffffff]">
+                    <option key={t} value={t} className="bg-white dark:bg-[#352046] text-[#412653] dark:text-[#ffffff]">
                       {t}
                     </option>
                   ))}
@@ -471,11 +471,11 @@ END:VCARD`;
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="contact-message"
-                    className="text-[9px] font-bold text-[#555555] dark:text-[#a0a0a0] uppercase tracking-[0.18em] block"
+                    className="text-[9px] font-bold text-[#3f567f] dark:text-white/80 uppercase tracking-[0.18em] block"
                   >
                     Message *
                   </label>
-                  <span className="text-[9px] font-mono text-[#5f5f5f] dark:text-[#9ca3af]">
+                  <span className="text-[9px] font-mono text-[#3f567f] dark:text-[#9ca3af]">
                     {formData.message.length}/{LIMITS.message}
                   </span>
                 </div>
@@ -487,7 +487,7 @@ END:VCARD`;
                   placeholder="Describe your project, question, or collaboration opportunity..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-white dark:bg-[#1c1c1c] border border-[#e8dfcf] dark:border-[#2a261c] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af] transition-colors resize-none shadow-xs"
+                  className="w-full bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af] transition-colors resize-none shadow-xs"
                 />
               </div>
 
@@ -502,7 +502,7 @@ END:VCARD`;
                 <button
                   type="submit"
                   disabled={isSaving || submitStatus === 'saved'}
-                  className="flex-1 min-w-[180px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#c5a059] dark:bg-[#d4af37] hover:bg-[#b89047] dark:hover:bg-[#e5c158] disabled:opacity-60 text-[#0a0a0a] font-bold text-xs uppercase tracking-[0.16em] shadow-md shadow-[#c5a059]/20 dark:shadow-[#d4af37]/20 transition-all active:scale-95 cursor-pointer border border-[#b89047] dark:border-[#d4af37]"
+                  className="flex-1 min-w-[180px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#e0563f] hover:bg-[#c94731] disabled:opacity-60 text-[#ffffff] font-bold text-xs uppercase tracking-[0.16em] shadow-md shadow-[#e0563f]/25 transition-all active:scale-95 cursor-pointer border border-[#e0563f]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSaving ? 'Sending...' : submitStatus === 'saved' ? 'Sent' : 'Send Message'}</span>
@@ -511,7 +511,7 @@ END:VCARD`;
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white dark:bg-[#1c1c1c] hover:bg-[#f5eedf] dark:hover:bg-[#252525] text-[#555555] dark:text-[#cccccc] border border-[#e8dfcf] dark:border-[#2a261c] text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white dark:bg-[#352046] hover:bg-[#ecdff3] dark:hover:bg-[#39284b] text-[#3f567f] dark:text-white/85 border border-[#dfd2e8] dark:border-white/20 text-[10px] font-bold uppercase tracking-wider cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>New</span>
@@ -520,18 +520,18 @@ END:VCARD`;
               </div>
 
               {submitStatus === 'saved' && (
-                <div className="p-3 rounded-lg bg-white dark:bg-[#1c1c1c] border-2 border-emerald-400/60 dark:border-emerald-600/60 text-xs text-[#0a0a0a] dark:text-[#ffffff] space-y-2 shadow-xs">
+                <div className="p-3 rounded-lg bg-white dark:bg-[#352046] border-2 border-emerald-400/60 dark:border-emerald-600/60 text-xs text-[#412653] dark:text-[#ffffff] space-y-2 shadow-xs">
                   <div className="flex items-center gap-2 font-bold">
                     <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>Message saved privately in Firestore.</span>
                   </div>
-                  <p className="text-[11px] text-[#555555] dark:text-[#a8a8a8]">
+                  <p className="text-[11px] text-[#3f567f] dark:text-white/80">
                     Thanks for reaching out! You can also send a copy directly through your email app:
                   </p>
                   {lastMailtoHref && (
                     <a
                       href={lastMailtoHref}
-                      className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#8c6b23] dark:text-[#d4af37] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#412653] dark:text-[#d174d2] hover:underline"
                     >
                       <ExternalLink className="w-3 h-3" />
                       <span>Open in Email Client</span>
@@ -551,7 +551,7 @@ END:VCARD`;
                   </p>
                   <a
                     href={lastMailtoHref || `mailto:${profile.email}`}
-                    className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#8c6b23] dark:text-[#d4af37] underline"
+                    className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#412653] dark:text-[#d174d2] underline"
                   >
                     <ExternalLink className="w-3 h-3" />
                     <span>Send via Email App ({profile.email})</span>
@@ -563,14 +563,14 @@ END:VCARD`;
         </div>
 
         {/* Visitor Endorsements & Collaborator Guestbook section backed by Firestore */}
-        <div className="p-4 md:p-5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] space-y-4 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e8dfcf] dark:border-[#2a261c] pb-3">
+        <div className="p-4 md:p-5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 space-y-4 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#dfd2e8] dark:border-white/20 pb-3">
             <div>
-              <h4 className="text-xs font-serif font-bold text-[#0a0a0a] dark:text-[#ffffff] tracking-wide flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-[#8c6b23] dark:text-[#d4af37]" />
+              <h4 className="text-xs font-serif font-bold text-[#412653] dark:text-[#ffffff] tracking-wide flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[#412653] dark:text-[#d174d2]" />
                 <span>Collaborator Endorsements &amp; Guestbook</span>
               </h4>
-              <p className="text-[11px] text-[#555555] dark:text-[#a0a0a0]">
+              <p className="text-[11px] text-[#3f567f] dark:text-white/80">
                 Live notes synced with Firestore.
               </p>
             </div>
@@ -581,23 +581,23 @@ END:VCARD`;
                 setEndorsementError('');
                 setShowEndorsementModal((v) => !v);
               }}
-              className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#1e1e1e] hover:bg-[#faf7f0] dark:hover:bg-[#282828] border-2 border-[#c5a059]/60 dark:border-[#d4af37]/50 hover:border-[#8c6b23] dark:hover:border-[#d4af37] text-[#0a0a0a] dark:text-[#ffffff] hover:text-[#8c6b23] dark:hover:text-[#d4af37] text-[11px] font-bold transition-all cursor-pointer shadow-xs"
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-[#3f567f] hover:bg-[#f2ebf7] dark:hover:bg-[#3b294f] border-2 border-[#d174d2]/60 dark:border-[#d174d2]/50 hover:border-[#412653] dark:hover:border-[#d174d2] text-[#412653] dark:text-[#ffffff] hover:text-[#412653] dark:hover:text-[#d174d2] text-[11px] font-bold transition-all cursor-pointer shadow-xs"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+              <MessageCircle className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
               <span>{showEndorsementModal ? 'Close Form' : 'Leave a Note'}</span>
             </button>
           </div>
 
           {showEndorsementModal && (
-            <div className="p-4 rounded-xl bg-white dark:bg-[#1a1a1a] border-2 border-[#c5a059]/70 dark:border-[#d4af37]/70 space-y-3 shadow-md">
+            <div className="p-4 rounded-xl bg-white dark:bg-[#372047] border-2 border-[#d174d2]/70 dark:border-[#d174d2]/70 space-y-3 shadow-md">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#0a0a0a] dark:text-[#ffffff] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#412653] dark:text-[#ffffff] uppercase tracking-wider">
                   Write a recommendation or visitor note
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowEndorsementModal(false)}
-                  className="text-xs text-[#555555] dark:text-[#aaaaaa] hover:text-black dark:hover:text-white font-bold cursor-pointer"
+                  className="text-xs text-[#3f567f] dark:text-white/80 hover:text-black dark:hover:text-white font-bold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -620,7 +620,7 @@ END:VCARD`;
                     placeholder="Your Name *"
                     value={endorsementForm.name}
                     onChange={(e) => setEndorsementForm({ ...endorsementForm, name: e.target.value })}
-                    className="w-full bg-[#faf8f2] dark:bg-[#222222] border border-[#e8dfcf] dark:border-[#332e22] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af]"
+                    className="w-full bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/25 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af]"
                   />
                   <input
                     type="text"
@@ -628,7 +628,7 @@ END:VCARD`;
                     placeholder="Role / Organization (optional)"
                     value={endorsementForm.role}
                     onChange={(e) => setEndorsementForm({ ...endorsementForm, role: e.target.value })}
-                    className="w-full bg-[#faf8f2] dark:bg-[#222222] border border-[#e8dfcf] dark:border-[#332e22] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af]"
+                    className="w-full bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/25 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -639,9 +639,9 @@ END:VCARD`;
                     placeholder="Share your thoughts, endorsement, or collaboration note..."
                     value={endorsementForm.note}
                     onChange={(e) => setEndorsementForm({ ...endorsementForm, note: e.target.value })}
-                    className="w-full bg-[#faf8f2] dark:bg-[#222222] border border-[#e8dfcf] dark:border-[#332e22] focus:border-[#8c6b23] dark:focus:border-[#d4af37] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#0a0a0a] dark:text-[#ffffff] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af] resize-none"
+                    className="w-full bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/25 focus:border-[#412653] dark:focus:border-[#d174d2] focus:outline-none rounded-lg px-3 py-1.5 text-xs text-[#412653] dark:text-[#ffffff] placeholder-[#3f567f] dark:placeholder-[#9ca3af] resize-none"
                   />
-                  <div className="text-right text-[9px] font-mono text-[#5f5f5f] dark:text-[#9ca3af]">
+                  <div className="text-right text-[9px] font-mono text-[#3f567f] dark:text-[#9ca3af]">
                     {endorsementForm.note.length}/{LIMITS.note}
                   </div>
                 </div>
@@ -658,11 +658,11 @@ END:VCARD`;
                         type="button"
                         onClick={() => setEndorsementForm({ ...endorsementForm, rating: star })}
                         aria-label={`Rate ${star} out of 5`}
-                        className="cursor-pointer text-[#8c6b23] dark:text-[#d4af37]"
+                        className="cursor-pointer text-[#412653] dark:text-[#d174d2]"
                       >
                         <Star
                           className={`w-4 h-4 ${
-                            star <= endorsementForm.rating ? 'fill-[#8c6b23] dark:fill-[#d4af37]' : 'opacity-30'
+                            star <= endorsementForm.rating ? 'fill-[#412653] dark:fill-[#d174d2]' : 'opacity-30'
                           }`}
                         />
                       </button>
@@ -671,7 +671,7 @@ END:VCARD`;
                   <button
                     type="submit"
                     disabled={endorsementSubmitting || endorsementStatus === 'success'}
-                    className="px-4 py-1.5 rounded-lg bg-[#c5a059] dark:bg-[#d4af37] hover:bg-[#b89047] dark:hover:bg-[#e5c158] disabled:opacity-50 text-[#0a0a0a] font-bold text-xs uppercase tracking-wider shadow-xs cursor-pointer"
+                    className="px-4 py-1.5 rounded-lg bg-[#e0563f] hover:bg-[#c94731] disabled:opacity-50 text-[#ffffff] font-bold text-xs uppercase tracking-wider border border-[#e0563f] shadow-xs cursor-pointer"
                   >
                     {endorsementSubmitting ? 'Publishing...' : 'Publish Note'}
                   </button>
@@ -693,36 +693,36 @@ END:VCARD`;
           {/* Endorsements List */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {endorsementsState === 'loading' ? (
-              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#555555] dark:text-[#a8a8a8] border border-dashed border-[#e8dfcf] dark:border-[#2a261c] rounded-xl bg-white dark:bg-[#181818] flex items-center justify-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin text-[#8c6b23] dark:text-[#d4af37]" />
+              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#3f567f] dark:text-white/80 border border-dashed border-[#dfd2e8] dark:border-white/20 rounded-xl bg-white dark:bg-[#372047] flex items-center justify-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin text-[#412653] dark:text-[#d174d2]" />
                 <span>Loading guestbook notes...</span>
               </div>
             ) : endorsementsState === 'error' && endorsements.length === 0 ? (
-              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#555555] dark:text-[#a8a8a8] border border-dashed border-[#e8dfcf] dark:border-[#2a261c] rounded-xl bg-white dark:bg-[#181818]">
+              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#3f567f] dark:text-white/80 border border-dashed border-[#dfd2e8] dark:border-white/20 rounded-xl bg-white dark:bg-[#372047]">
                 Guestbook is temporarily unavailable offline. Check back later or send a direct message above.
               </div>
             ) : endorsements.length === 0 ? (
-              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#555555] dark:text-[#a8a8a8] border border-dashed border-[#e8dfcf] dark:border-[#2a261c] rounded-xl bg-white dark:bg-[#181818]">
+              <div className="md:col-span-2 py-6 px-4 text-center text-xs text-[#3f567f] dark:text-white/80 border border-dashed border-[#dfd2e8] dark:border-white/20 rounded-xl bg-white dark:bg-[#372047]">
                 Be the first collaborator or visitor to leave a note on the guestbook.
               </div>
             ) : (
               endorsements.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3.5 rounded-xl bg-white dark:bg-[#181818] border border-[#e8dfcf] dark:border-[#2a261c] shadow-xs space-y-2"
+                  className="p-3.5 rounded-xl bg-white dark:bg-[#372047] border border-[#dfd2e8] dark:border-white/20 shadow-xs space-y-2"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h5 className="text-xs font-bold text-[#0a0a0a] dark:text-[#f5f5f5]">{item.name}</h5>
-                      <p className="text-[10px] text-[#555555] dark:text-[#a0a0a0] font-medium">{item.role}</p>
+                      <h5 className="text-xs font-bold text-[#412653] dark:text-[#ffffff]">{item.name}</h5>
+                      <p className="text-[10px] text-[#3f567f] dark:text-white/80 font-medium">{item.role}</p>
                     </div>
-                    <div className="flex items-center gap-0.5 text-[#8c6b23] dark:text-[#d4af37]">
+                    <div className="flex items-center gap-0.5 text-[#412653] dark:text-[#d174d2]">
                       {Array.from({ length: Math.min(5, Math.max(1, item.rating || 5)) }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#8c6b23] dark:fill-[#d4af37]" />
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#412653] dark:fill-[#d174d2]" />
                       ))}
                     </div>
                   </div>
-                  <p className="text-xs text-[#333333] dark:text-[#cccccc] italic leading-relaxed">
+                  <p className="text-xs text-[#3f567f] dark:text-white/85 italic leading-relaxed">
                     "{item.note}"
                   </p>
                 </div>

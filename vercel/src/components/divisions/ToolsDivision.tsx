@@ -56,16 +56,16 @@ export const ToolsDivision: React.FC = () => {
                 onClick={() => setSelectedCat(c.id)}
                 className={`text-[10px] uppercase tracking-[0.14em] px-3 py-1.5 rounded-xl font-bold transition-all select-none cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-[#fcf8ef] dark:bg-[#1c180f] text-[#0a0a0a] dark:text-[#ffffff] shadow-xs border-2 border-[#b89047] dark:border-[#d4af37]'
-                    : 'bg-white dark:bg-[#121212] text-[#555555] dark:text-[#a8a8a8] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#2a261c] hover:bg-[#faf7f0] dark:hover:bg-[#1c1c1c]'
+                    ? 'bg-[#f5eef9] dark:bg-[#412653] text-[#412653] dark:text-[#ffffff] shadow-xs border-2 border-[#e0563f] dark:border-[#d174d2]'
+                    : 'bg-white dark:bg-[#3f567f] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/20 hover:bg-[#f2ebf7] dark:hover:bg-[#2b1e39]'
                 }`}
               >
                 <span>{c.label}</span>
                 <span
                   className={`text-[9px] font-mono px-1.5 rounded-full ${
                     isActive
-                      ? 'bg-[#b89047]/20 dark:bg-[#d4af37]/25 text-[#8c6b23] dark:text-[#e5c158]'
-                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#666666] dark:text-[#999999]'
+                      ? 'bg-[#d174d2]/20 dark:bg-[#d174d2]/25 text-[#412653] dark:text-[#d174d2]'
+                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#56476d] dark:text-white/75'
                   }`}
                 >
                   {c.count}
@@ -84,17 +84,17 @@ export const ToolsDivision: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.025 }}
               whileHover={{ y: -2 }}
-              className="p-3.5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs hover:shadow-md transition-all flex items-start gap-3 group"
+              className="p-3.5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 hover:border-[#d174d2] dark:hover:border-[#d174d2] shadow-xs hover:shadow-md transition-all flex items-start gap-3 group"
             >
-              <div className="w-9 h-9 rounded-lg bg-white dark:bg-[#1e1e1e] border border-[#c5a059]/50 dark:border-[#d4af37]/50 flex items-center justify-center text-[#b89047] dark:text-[#d4af37] group-hover:text-[#8c6b23] dark:group-hover:text-[#e5c158] shadow-xs transition-all flex-shrink-0 mt-0.5">
+              <div className="w-9 h-9 rounded-lg bg-white dark:bg-[#3f567f] border border-[#d174d2]/50 dark:border-[#d174d2]/50 flex items-center justify-center text-[#e0563f] dark:text-[#d174d2] group-hover:text-[#412653] dark:group-hover:text-[#e0563f] shadow-xs transition-all flex-shrink-0 mt-0.5">
                 <DynamicIcon name={tool.icon || 'Wrench'} className="w-4 h-4" />
               </div>
 
               <div className="space-y-1 min-w-0 flex-1">
-                <h4 className="text-xs font-bold text-[#0a0a0a] dark:text-[#f5f5f5] group-hover:text-[#8c6b23] dark:group-hover:text-[#d4af37] truncate transition-colors">
+                <h4 className="text-xs font-bold text-[#412653] dark:text-[#ffffff] group-hover:text-[#412653] dark:group-hover:text-[#d174d2] truncate transition-colors">
                   {tool.name}
                 </h4>
-                <p className="text-[11px] text-[#555555] dark:text-[#aaaaaa] line-clamp-2 leading-relaxed font-normal">
+                <p className="text-[11px] text-[#3f567f] dark:text-white/80 line-clamp-2 leading-relaxed font-normal">
                   {tool.useCase}
                 </p>
               </div>

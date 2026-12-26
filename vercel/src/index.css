@@ -2,41 +2,56 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Portfolio Palette Distribution:
+  - Deep Purple #412653 (40%): Primary page background, footer, dark content sections
+  - Slate Blue  #3F567F (20%): Hero gradient (with Deep Purple), cards, modals, secondary containers
+  - White       #FFFFFF (25%): Headings, nav links, icons, thin borders/circles, 80-85% body text
+  - Coral Red   #E0563F (10%): Primary CTA buttons, active indicators, key highlights, badges
+  - Orchid Pink #D174D2  (5%): Secondary accents, hover states, text links, subtle glows, gradients
+*/
+
 :root {
-  --bg: #fbfbf9;
+  --color-deep-purple: #412653;
+  --color-slate-blue: #3f567f;
+  --color-white: #ffffff;
+  --color-coral-red: #e0563f;
+  --color-orchid-pink: #d174d2;
+
+  --bg: #f8f5fa;
   --card: #ffffff;
-  --card-elevated: #faf8f2;
-  --border: rgba(197, 160, 89, 0.25);
-  --border-accent: rgba(197, 160, 89, 0.5);
-  --accent: #b89047;
-  --accent-light: #c5a059;
-  --accent-dark: #8c6b23;
-  --accent-glow: rgba(197, 160, 89, 0.15);
-  --text-p: #0a0a0a;
-  --text-s: #4f4f4f;
+  --card-elevated: #f5f1f8;
+  --border: rgba(63, 86, 127, 0.2);
+  --border-accent: rgba(224, 86, 63, 0.55);
+  --accent: #e0563f;
+  --accent-secondary: #d174d2;
+  --accent-dark: #412653;
+  --accent-glow: rgba(209, 116, 210, 0.18);
+  --text-p: #412653;
+  --text-s: #3f567f;
 }
 
 .dark {
-  --bg: #070707;
-  --card: #0e0e0e;
-  --card-elevated: #151515;
-  --border: rgba(212, 175, 55, 0.28);
-  --border-accent: rgba(212, 175, 55, 0.6);
-  --accent: #d4af37;
-  --accent-light: #e6c86e;
-  --accent-dark: #aa8620;
-  --accent-glow: rgba(212, 175, 55, 0.25);
-  --text-p: #f5f5f5;
-  --text-s: #a3a3a3;
+  --bg: #412653;
+  --card: #3f567f;
+  --card-elevated: #352046;
+  --border: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(224, 86, 63, 0.75);
+  --accent: #e0563f;
+  --accent-secondary: #d174d2;
+  --accent-dark: #352046;
+  --accent-glow: rgba(209, 116, 210, 0.28);
+  --text-p: #ffffff;
+  --text-s: rgba(255, 255, 255, 0.82);
 }
 
 @layer base {
   * {
-    border-color: rgba(197, 160, 89, 0.2);
+    border-color: rgba(63, 86, 127, 0.18);
   }
 
   .dark * {
-    border-color: rgba(212, 175, 55, 0.2);
+    border-color: rgba(255, 255, 255, 0.18);
   }
 
   html {
@@ -50,9 +65,9 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* Clear keyboard focus ring matching the champagne-gold theme */
+  /* Clear keyboard focus ring in Orchid Pink / Coral Red */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-secondary);
     outline-offset: 2px;
   }
 }
@@ -61,14 +76,14 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
-/* Custom sleek scrollbar for light and dark */
+/* Custom sleek scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #d8c49e transparent;
+  scrollbar-color: #d174d2 transparent;
 }
 
 .dark .custom-scrollbar {
-  scrollbar-color: #3e382b transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -81,54 +96,24 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8c49e;
+  background: #d174d2;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #3e382b;
+  background: rgba(255, 255, 255, 0.35);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b89047;
+  background: #e0563f;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+  background: #d174d2;
 }
 
-.glow-gold {
-  box-shadow: 0 0 25px -5px rgba(197, 160, 89, 0.25);
-}
-
-.dark .glow-gold {
-  box-shadow: 0 0 25px -5px rgba(212, 175, 55, 0.35);
-}
-
-.glow-gold-lg {
-  box-shadow: 0 0 45px -10px rgba(197, 160, 89, 0.35);
-}
-
-.dark .glow-gold-lg {
-  box-shadow: 0 0 45px -10px rgba(212, 175, 55, 0.45);
-}
-
-.card-sophisticated {
-  background-color: #ffffff;
-  border: 1px solid rgba(197, 160, 89, 0.25);
-}
-
-.dark .card-sophisticated {
-  background-color: #0e0e0e;
-  border: 1px solid rgba(212, 175, 55, 0.25);
-}
-
-.card-sophisticated:hover {
-  border-color: rgba(197, 160, 89, 0.6);
-}
-
-.dark .card-sophisticated:hover {
-  border-color: rgba(212, 175, 55, 0.6);
+.glow-accent {
+  box-shadow: 0 0 28px -6px rgba(209, 116, 210, 0.32);
 }
 
 /* Crisp print output: only print the Resume / CV modal content */

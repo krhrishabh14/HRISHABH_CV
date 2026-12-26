@@ -14,7 +14,7 @@ const STATUS_BADGE: Record<Project['status'], string> = {
   'Live Beta':
     'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-700/60',
   'Open Source':
-    'bg-[#fcf8ef] dark:bg-[#1c180f] text-[#8c6b23] dark:text-[#d4af37] border-[#c5a059]/50 dark:border-[#d4af37]/50',
+    'bg-[#f5eef9] dark:bg-[#412653] text-[#412653] dark:text-[#d174d2] border-[#d174d2]/50 dark:border-[#d174d2]/50',
   'In Progress':
     'bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 border-amber-300/70 dark:border-amber-700/60',
 };
@@ -74,13 +74,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl bg-white dark:bg-[#121212] border-2 border-[#c5a059]/40 dark:border-[#d4af37]/40 rounded-2xl shadow-2xl overflow-hidden relative my-8"
+            className="w-full max-w-2xl bg-white dark:bg-[#3f567f] border-2 border-[#d174d2]/40 dark:border-white/30 rounded-2xl shadow-2xl overflow-hidden relative my-8"
           >
             {/* Header Bar */}
-            <div className="p-5 bg-[#faf8f2] dark:bg-[#181818] border-b border-[#e8dfcf] dark:border-[#2a261c] flex items-start justify-between gap-4">
+            <div className="p-5 bg-[#f5f1f8] dark:bg-[#372047] border-b border-[#dfd2e8] dark:border-white/20 flex items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white dark:bg-[#222222] text-[#8c6b23] dark:text-[#d4af37] border border-[#c5a059]/40 dark:border-[#d4af37]/40 font-bold shadow-xs">
+                  <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white dark:bg-[#352046] text-[#412653] dark:text-[#d174d2] border border-[#d174d2]/40 dark:border-white/30 font-bold shadow-xs">
                     {project.category}
                   </span>
                   <span
@@ -89,18 +89,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     {project.status}
                   </span>
                   {currentIndex >= 0 && (
-                    <span className="text-[9px] font-mono text-[#666666] dark:text-[#999999]">
+                    <span className="text-[9px] font-mono text-[#56476d] dark:text-white/75">
                       {currentIndex + 1} / {PROJECTS_DATA.length}
                     </span>
                   )}
                 </div>
                 <h3
                   id="project-modal-title"
-                  className="text-xl font-serif font-bold text-[#0a0a0a] dark:text-[#ffffff]"
+                  className="text-xl font-serif font-bold text-[#412653] dark:text-[#ffffff]"
                 >
                   {project.title}
                 </h3>
-                <p className="text-xs text-[#8c6b23] dark:text-[#d4af37] font-semibold mt-0.5">
+                <p className="text-xs text-[#412653] dark:text-[#d174d2] font-semibold mt-0.5">
                   {project.tagline}
                 </p>
               </div>
@@ -109,7 +109,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close project details"
-                className="p-2 rounded-xl bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#555555] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#332e22] transition-colors cursor-pointer shadow-xs flex-shrink-0"
+                className="p-2 rounded-xl bg-white dark:bg-[#352046] hover:bg-[#ecdff3] dark:hover:bg-[#412653] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/25 transition-colors cursor-pointer shadow-xs flex-shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -119,27 +119,27 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <div className="p-5 md:p-6 space-y-5 max-h-[65vh] overflow-y-auto custom-scrollbar">
               {/* Overview */}
               <div className="space-y-2">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#666666] dark:text-[#a0a0a0]">
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#56476d] dark:text-white/80">
                   System Overview
                 </h4>
-                <p className="text-xs md:text-sm text-[#333333] dark:text-[#cccccc] leading-relaxed font-normal">
+                <p className="text-xs md:text-sm text-[#3f567f] dark:text-white/85 leading-relaxed font-normal">
                   {project.fullOverview}
                 </p>
               </div>
 
               {/* Architecture breakdown */}
               <div className="space-y-2.5">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#666666] dark:text-[#a0a0a0] flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-[#b89047] dark:text-[#d4af37]" />
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#56476d] dark:text-white/80 flex items-center gap-2">
+                  <Layers className="w-3.5 h-3.5 text-[#e0563f] dark:text-[#d174d2]" />
                   <span>Architectural Design &amp; Engineering</span>
                 </h4>
                 <div className="space-y-2">
                   {project.architectureDetails.map((detail, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-[#faf8f2] dark:bg-[#181818] border border-[#e8dfcf] dark:border-[#2a261c] text-xs text-[#333333] dark:text-[#cccccc] flex items-start gap-2.5 font-normal shadow-xs"
+                      className="p-3 rounded-xl bg-[#f5f1f8] dark:bg-[#372047] border border-[#dfd2e8] dark:border-white/20 text-xs text-[#3f567f] dark:text-white/85 flex items-start gap-2.5 font-normal shadow-xs"
                     >
-                      <CheckCircle className="w-4 h-4 text-[#b89047] dark:text-[#d4af37] mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-[#e0563f] dark:text-[#d174d2] mt-0.5 flex-shrink-0" />
                       <span>{detail}</span>
                     </div>
                   ))}
@@ -148,16 +148,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* Metrics & Benchmark */}
               {project.metrics && (
-                <div className="p-3.5 rounded-xl bg-[#faf8f2] dark:bg-[#181818] border border-[#c5a059]/40 dark:border-[#d4af37]/40 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+                <div className="p-3.5 rounded-xl bg-[#f5f1f8] dark:bg-[#372047] border border-[#d174d2]/40 dark:border-white/30 flex flex-wrap items-center justify-between gap-2 shadow-xs">
                   <div>
-                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-[#666666] dark:text-[#a0a0a0] block">
+                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-[#56476d] dark:text-white/80 block">
                       Benchmark
                     </span>
-                    <span className="text-xs text-[#555555] dark:text-[#888888] font-normal">
+                    <span className="text-xs text-[#3f567f] dark:text-[#a99bbd] font-normal">
                       As reported in the repository README
                     </span>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#222222] px-2.5 py-1 rounded border border-[#c5a059]/50 dark:border-[#d4af37]/50 shadow-xs">
+                  <span className="font-mono text-xs font-bold text-[#412653] dark:text-[#d174d2] bg-white dark:bg-[#352046] px-2.5 py-1 rounded border border-[#d174d2]/50 dark:border-[#d174d2]/50 shadow-xs">
                     {project.metrics}
                   </span>
                 </div>
@@ -165,14 +165,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* Tech stack */}
               <div className="space-y-2">
-                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#666666] dark:text-[#a0a0a0]">
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#56476d] dark:text-white/80">
                   Technologies &amp; Frameworks
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {project.tags.map((t, idx) => (
                     <span
                       key={idx}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#faf8f2] dark:bg-[#1c1c1c] text-[#555555] dark:text-[#aaaaaa] border border-[#e8dfcf] dark:border-[#2a261c] font-medium"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#f5f1f8] dark:bg-[#352046] text-[#3f567f] dark:text-white/80 border border-[#dfd2e8] dark:border-white/20 font-medium"
                     >
                       {t}
                     </span>
@@ -182,7 +182,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
 
             {/* Footer actions */}
-            <div className="p-4 bg-[#faf8f2] dark:bg-[#181818] border-t border-[#e8dfcf] dark:border-[#2a261c] flex flex-wrap items-center justify-between gap-2">
+            <div className="p-4 bg-[#f5f1f8] dark:bg-[#372047] border-t border-[#dfd2e8] dark:border-white/20 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 {onSelectProject && prevProject && nextProject && (
                   <>
@@ -191,7 +191,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       onClick={() => onSelectProject(prevProject)}
                       title={`Previous: ${prevProject.title}`}
                       aria-label={`Previous project: ${prevProject.title}`}
-                      className="p-2 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#555555] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#332e22] transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-white dark:bg-[#352046] hover:bg-[#ecdff3] dark:hover:bg-[#412653] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/25 transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -200,7 +200,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       onClick={() => onSelectProject(nextProject)}
                       title={`Next: ${nextProject.title}`}
                       aria-label={`Next project: ${nextProject.title}`}
-                      className="p-2 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#555555] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#332e22] transition-colors cursor-pointer"
+                      className="p-2 rounded-lg bg-white dark:bg-[#352046] hover:bg-[#ecdff3] dark:hover:bg-[#412653] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/25 transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -209,7 +209,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#666666] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] px-3 py-2 cursor-pointer"
+                  className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#56476d] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] px-3 py-2 cursor-pointer"
                 >
                   Close
                 </button>
@@ -221,7 +221,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#0a0a0a] dark:text-[#ffffff] text-xs font-bold border border-[#e8dfcf] dark:border-[#332e22] transition-all shadow-xs"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#352046] hover:bg-[#ecdff3] dark:hover:bg-[#412653] text-[#412653] dark:text-[#ffffff] text-xs font-bold border border-[#dfd2e8] dark:border-white/25 transition-all shadow-xs"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
@@ -232,7 +232,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#c5a059] dark:bg-[#d4af37] hover:bg-[#b89047] dark:hover:bg-[#e5c158] text-[#0a0a0a] text-xs font-bold transition-all shadow-md border border-[#b89047] dark:border-[#d4af37]"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#e0563f] hover:bg-[#c94731] text-[#ffffff] text-xs font-bold transition-all shadow-md shadow-[#e0563f]/25 border border-[#e0563f]"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Open Live</span>

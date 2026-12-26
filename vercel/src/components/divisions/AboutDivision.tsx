@@ -56,11 +56,11 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
       badgeText="EMBEDDED · GPU · AI"
     >
       <div className="space-y-4">
-        {/* Main hero statement */}
-        <div className="p-4 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] shadow-xs relative overflow-hidden transition-colors">
+        {/* Main hero statement (Deep Purple + Slate Blue gradient in dark mode) */}
+        <div className="p-4 rounded-xl bg-gradient-to-br from-[#f5f1f8] via-[#ffffff] to-[#eef2f8] dark:from-[#412653] dark:via-[#3f567f] dark:to-[#352046] border border-[#3f567f]/25 dark:border-white/25 shadow-sm relative overflow-hidden transition-colors">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div className="flex items-center gap-2 text-[#8c6b23] dark:text-[#d4af37] text-[10px] font-bold uppercase tracking-[0.2em] font-mono">
-              <Sparkles className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+            <div className="flex items-center gap-2 text-[#412653] dark:text-[#d174d2] text-[10px] font-bold uppercase tracking-[0.2em] font-mono">
+              <Sparkles className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
               <span>{profile.title || 'ECE (AI & ML) Student'}</span>
             </div>
 
@@ -69,7 +69,7 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToProjects?.('all')}
-                  className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white dark:bg-[#1e1e1e] hover:bg-[#fcf8ef] dark:hover:bg-[#262115] text-[#8c6b23] dark:text-[#d4af37] border border-[#c5a059]/50 dark:border-[#d4af37]/50 transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white dark:bg-[#3f567f] hover:bg-[#f5eef9] dark:hover:bg-[#262115] text-[#412653] dark:text-[#d174d2] border border-[#d174d2]/50 dark:border-[#d174d2]/50 transition-colors cursor-pointer shadow-xs"
                 >
                   <FolderGit2 className="w-3 h-3" />
                   <span>Projects</span>
@@ -77,19 +77,19 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateToSection('experience')}
-                  className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white dark:bg-[#1e1e1e] hover:bg-[#faf7f0] dark:hover:bg-[#252525] text-[#444444] dark:text-[#cccccc] border border-[#e8dfcf] dark:border-[#2a261c] transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-white dark:bg-[#3f567f] hover:bg-[#f2ebf7] dark:hover:bg-[#39284b] text-[#3f567f] dark:text-white/85 border border-[#dfd2e8] dark:border-white/20 transition-colors cursor-pointer shadow-xs"
                 >
-                  <Briefcase className="w-3 h-3 text-[#b89047] dark:text-[#d4af37]" />
+                  <Briefcase className="w-3 h-3 text-[#e0563f] dark:text-[#d174d2]" />
                   <span>Experience</span>
                 </button>
               </div>
             )}
           </div>
 
-          <p className="text-[#0a0a0a] dark:text-[#ffffff] text-sm md:text-[15px] leading-relaxed mb-1.5 font-medium">
+          <p className="text-[#412653] dark:text-[#ffffff] text-sm md:text-[15px] leading-relaxed mb-1.5 font-medium">
             {profile.bio}
           </p>
-          <p className="text-[#444444] dark:text-[#b0b0b0] text-xs md:text-[13px] leading-relaxed font-normal">
+          <p className="text-[#3f567f] dark:text-white/80 text-xs md:text-[13px] leading-relaxed font-normal">
             {profile.summary}
           </p>
         </div>
@@ -100,15 +100,15 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
             <motion.div
               key={idx}
               whileHover={{ y: -2 }}
-              className="p-3 rounded-xl bg-white dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs hover:shadow-md transition-all text-center group"
+              className="p-3 rounded-xl bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 hover:border-[#d174d2] dark:hover:border-[#d174d2] shadow-xs hover:shadow-md transition-all text-center group"
             >
-              <span className="text-2xl md:text-[26px] font-serif font-bold text-[#0a0a0a] dark:text-[#f5f5f5] group-hover:text-[#8c6b23] dark:group-hover:text-[#d4af37] tracking-tight transition-colors">
+              <span className="text-2xl md:text-[26px] font-serif font-bold text-[#412653] dark:text-[#ffffff] group-hover:text-[#412653] dark:group-hover:text-[#d174d2] tracking-tight transition-colors">
                 {m.value}
               </span>
-              <p className="text-[10px] font-bold text-[#8c6b23] dark:text-[#d4af37] mt-0.5 uppercase tracking-[0.16em]">
+              <p className="text-[10px] font-bold text-[#412653] dark:text-[#d174d2] mt-0.5 uppercase tracking-[0.16em]">
                 {m.label}
               </p>
-              <p className="text-[10px] text-[#555555] dark:text-[#999999] mt-0.5 line-clamp-1 font-medium">
+              <p className="text-[10px] text-[#3f567f] dark:text-white/75 mt-0.5 line-clamp-1 font-medium">
                 {m.detail}
               </p>
             </motion.div>
@@ -118,11 +118,11 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
         {/* Core Technical Pillars (interactive — click to jump to matching projects) */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#555555] dark:text-[#a0a0a0]">
-              <Terminal className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37]" />
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#3f567f] dark:text-white/80">
+              <Terminal className="w-3.5 h-3.5 text-[#412653] dark:text-[#d174d2]" />
               <span>Core Technical Pillars</span>
             </div>
-            <span className="text-[9px] font-mono text-[#5f5f5f] dark:text-[#9ca3af] hidden sm:inline">
+            <span className="text-[9px] font-mono text-[#3f567f] dark:text-[#9ca3af] hidden sm:inline">
               Select a pillar to view related projects
             </span>
           </div>
@@ -135,22 +135,22 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
                   key={pillar.title}
                   type="button"
                   onClick={() => onNavigateToProjects?.(pillar.projectCategory)}
-                  className="text-left p-3.5 rounded-xl bg-[#fdfbf7] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059]/80 dark:hover:border-[#d4af37]/80 shadow-xs hover:shadow-md transition-all flex items-start gap-3 group cursor-pointer"
+                  className="text-left p-3.5 rounded-xl bg-[#ffffff] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 hover:border-[#d174d2]/80 dark:hover:border-[#d174d2] shadow-xs hover:shadow-md transition-all flex items-start gap-3 group cursor-pointer"
                 >
-                  <div className="p-2 rounded-lg bg-white dark:bg-[#1e1e1e] border border-[#c5a059]/50 dark:border-[#d4af37]/50 text-[#b89047] dark:text-[#d4af37] group-hover:text-[#8c6b23] dark:group-hover:text-[#e5c158] shadow-xs transition-all flex-shrink-0 mt-0.5">
+                  <div className="p-2 rounded-lg bg-white dark:bg-[#3f567f] border border-[#d174d2]/50 dark:border-[#d174d2]/50 text-[#e0563f] dark:text-[#d174d2] group-hover:text-[#412653] dark:group-hover:text-[#e0563f] shadow-xs transition-all flex-shrink-0 mt-0.5">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="space-y-1 min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-xs md:text-sm font-bold text-[#0a0a0a] dark:text-[#ffffff] group-hover:text-[#8c6b23] dark:group-hover:text-[#d4af37] transition-colors flex items-center gap-1">
+                      <h4 className="text-xs md:text-sm font-bold text-[#412653] dark:text-[#ffffff] group-hover:text-[#412653] dark:group-hover:text-[#d174d2] transition-colors flex items-center gap-1">
                         <span>{pillar.title}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#b89047] dark:text-[#d4af37]" />
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#e0563f] dark:text-[#d174d2]" />
                       </h4>
-                      <span className="text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-[#1e1e1e] text-[#8c6b23] dark:text-[#d4af37] border border-[#c5a059]/40 dark:border-[#d4af37]/40 font-bold flex-shrink-0">
+                      <span className="text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-[#3f567f] text-[#412653] dark:text-[#d174d2] border border-[#d174d2]/40 dark:border-white/30 font-bold flex-shrink-0">
                         {pillar.tag}
                       </span>
                     </div>
-                    <p className="text-xs text-[#444444] dark:text-[#a8a8a8] leading-relaxed font-normal">
+                    <p className="text-xs text-[#3f567f] dark:text-white/80 leading-relaxed font-normal">
                       {pillar.desc}
                     </p>
                   </div>
