@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sun, Moon, Sparkles } from 'lucide-react';
+import { Sun, Moon, Sparkles, Search } from 'lucide-react';
 import { SectionId } from '../types';
 import { NAV_ITEMS } from '../data/portfolioData';
 import { DynamicIcon } from './DynamicIcon';
@@ -9,9 +9,14 @@ import { useTheme } from '../context/ThemeContext';
 interface TopNavProps {
   activeSection: SectionId;
   onSelectSection: (id: SectionId) => void;
+  onOpenCommandPalette: () => void;
 }
 
-export const TopNav: React.FC<TopNavProps> = ({ activeSection, onSelectSection }) => {
+export const TopNav: React.FC<TopNavProps> = ({
+  activeSection,
+  onSelectSection,
+  onOpenCommandPalette,
+}) => {
   const { isDark, toggleTheme } = useTheme();
   const row1 = NAV_ITEMS.filter((item) => item.row === 1);
   const row2 = NAV_ITEMS.filter((item) => item.row === 2);
@@ -78,47 +83,65 @@ export const TopNav: React.FC<TopNavProps> = ({ activeSection, onSelectSection }
           </span>
         </div>
 
-        {/* Theme Toggle Button */}
-        <button
-          id="theme-toggle-btn"
-          type="button"
-          onClick={toggleTheme}
-          aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-          title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#faf7f0] dark:bg-[#181510] hover:bg-[#f3ede0] dark:hover:bg-[#231e15] border border-[#c5a059]/50 dark:border-[#d4af37]/60 text-[#0a0a0a] dark:text-[#f5f5f5] text-[10px] font-mono font-bold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 select-none"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {isDark ? (
-              <motion.div
-                key="moon"
-                initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
-                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.18 }}
-                className="flex items-center gap-1.5 text-[#e5c158]"
-              >
-                <Moon className="w-3.5 h-3.5 fill-[#e5c158]" />
-                <span className="text-[9px] uppercase tracking-wider text-[#d4af37] font-bold">
-                  Dark
-                </span>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="sun"
-                initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
-                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.18 }}
-                className="flex items-center gap-1.5 text-[#8c6b23]"
-              >
-                <Sun className="w-3.5 h-3.5 text-[#8c6b23]" />
-                <span className="text-[9px] uppercase tracking-wider text-[#8c6b23] font-bold">
-                  Light
-                </span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Quick Search / Command Palette Trigger */}
+          <button
+            id="command-palette-btn"
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Open quick search (Ctrl+K)"
+            title="Quick jump & search (Ctrl+K)"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#faf7f0] dark:bg-[#181510] hover:bg-[#f3ede0] dark:hover:bg-[#231e15] border border-[#c5a059]/40 dark:border-[#d4af37]/40 text-[#444444] dark:text-[#d4d4d4] text-[10px] font-mono font-semibold transition-all cursor-pointer shadow-xs active:scale-95"
+          >
+            <Search className="w-3 h-3 text-[#8c6b23] dark:text-[#d4af37]" />
+            <span className="hidden sm:inline text-[9px] uppercase tracking-wider">Search</span>
+            <kbd className="hidden md:inline-block px-1 py-0.2 rounded bg-white dark:bg-[#252119] border border-[#e8dfcf] dark:border-[#3a3326] text-[8px] text-[#5f5f5f] dark:text-[#a8a8a8]">
+              Ctrl K
+            </kbd>
+          </button>
+
+          {/* Theme Toggle Button */}
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#faf7f0] dark:bg-[#181510] hover:bg-[#f3ede0] dark:hover:bg-[#231e15] border border-[#c5a059]/50 dark:border-[#d4af37]/60 text-[#0a0a0a] dark:text-[#f5f5f5] text-[10px] font-mono font-bold transition-all duration-200 cursor-pointer shadow-xs active:scale-95 select-none"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {isDark ? (
+                <motion.div
+                  key="moon"
+                  initial={{ rotate: -90, opacity: 0, scale: 0.8 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex items-center gap-1.5 text-[#e5c158]"
+                >
+                  <Moon className="w-3.5 h-3.5 fill-[#e5c158]" />
+                  <span className="text-[9px] uppercase tracking-wider text-[#d4af37] font-bold">
+                    Dark
+                  </span>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="sun"
+                  initial={{ rotate: 90, opacity: 0, scale: 0.8 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: -90, opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.18 }}
+                  className="flex items-center gap-1.5 text-[#8c6b23]"
+                >
+                  <Sun className="w-3.5 h-3.5 text-[#8c6b23]" />
+                  <span className="text-[9px] uppercase tracking-wider text-[#8c6b23] font-bold">
+                    Light
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
       </div>
 
       {/* Navigation Rows: flex-wrap on small screens, balanced full-width rows on desktop with zero truncation */}

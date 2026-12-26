@@ -1,8 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Project } from '../types';
 import { PROJECTS_DATA } from '../data/portfolioData';
-import { X, ExternalLink, Github, Layers, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  X,
+  ExternalLink,
+  Github,
+  Layers,
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Check,
+} from 'lucide-react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -36,6 +46,25 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     currentIndex >= 0
       ? PROJECTS_DATA[(currentIndex + 1) % PROJECTS_DATA.length]
       : null;
+
+  const [copiedRepo, setCopiedRepo] = useState(false);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setCopiedRepo(false);
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [project?.id]);
+
+  const handleCopyRepo = async () => {
+    if (!project?.githubUrl) return;
+    try {
+      await navigator.clipboard.writeText(project.githubUrl);
+      setCopiedRepo(true);
+      window.setTimeout(() => setCopiedRepo(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   useEffect(() => {
     if (!project) return;
@@ -116,7 +145,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
 
             {/* Body Content */}
-            <div className="p-5 md:p-6 space-y-5 max-h-[65vh] overflow-y-auto custom-scrollbar">
+            <div
+              ref={bodyRef}
+              className="p-5 md:p-6 space-y-5 max-h-[65vh] overflow-y-auto custom-scrollbar"
+            >
               {/* Overview */}
               <div className="space-y-2">
                 <h4 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#666666] dark:text-[#a0a0a0]">
@@ -217,15 +249,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               <div className="flex items-center gap-2">
                 {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#0a0a0a] dark:text-[#ffffff] text-xs font-bold border border-[#e8dfcf] dark:border-[#332e22] transition-all shadow-xs"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>GitHub</span>
-                  </a>
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleCopyRepo}
+                      title="Copy GitHub repository URL"
+                      aria-label="Copy GitHub repository URL"
+                      className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#444444] dark:text-[#cccccc] text-xs font-semibold border border-[#e8dfcf] dark:border-[#332e22] transition-all shadow-xs cursor-pointer"
+                    >
+                      {copiedRepo ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                      <span className="hidden sm:inline">{copiedRepo ? 'Copied' : 'Copy URL'}</span>
+                    </button>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#222222] hover:bg-[#f5eedf] dark:hover:bg-[#2d2d2d] text-[#0a0a0a] dark:text-[#ffffff] text-xs font-bold border border-[#e8dfcf] dark:border-[#332e22] transition-all shadow-xs"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </>
                 )}
                 {project.liveUrl && (
                   <a

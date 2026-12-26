@@ -4,7 +4,7 @@
 
 ### Personal Portfolio · Embedded Systems · GPU Computing · Applied AI
 
-[![Live Site](https://img.shields.io/badge/Live_Site-Visit-E0563F?style=for-the-badge&logo=vercel&logoColor=white)](https://www.hrishabhfolio.online)
+[![Live Site](https://img.shields.io/badge/Live_Site-Visit-C5A059?style=for-the-badge&logo=vercel&logoColor=white)](https://www.hrishabhfolio.online)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/hrishabh-kumar-01b941282)
 [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/hrishabh_ece/)
 [![Email](https://img.shields.io/badge/Email-Write-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:krhrishabh14@gmail.com)
@@ -27,11 +27,13 @@ I'm a B.Tech student in **Electronics & Communication Engineering (AI & ML)** at
 
 ## ✨ Site features
 
-- 🌗 Light and dark themes
-- 🗂️ Single-page layout with sections for education, experience, skills, projects and more
-- 📄 Printable CV view
-- 📇 Downloadable contact card (.vcf)
-- 📬 Contact form and guestbook backed by Firestore
+- 🌗 Light and dark themes with zero flash on load
+- ⌘ Quick-jump command palette (`Ctrl+K` / `⌘K`) for sections, projects, theme & contact actions
+- 🔎 Searchable & filterable projects with architecture inspector modal and copy-repo action
+- 🗂️ Single-page layout with hash & pathname deep links (e.g. `/projects`, `#experience`)
+- 📄 Print-isolated CV view (A4 PDF export)
+- 📇 Downloadable contact card (`.vcf`)
+- 📬 Validated contact form and live guestbook backed by Firestore
 
 ## 🚀 Featured projects
 

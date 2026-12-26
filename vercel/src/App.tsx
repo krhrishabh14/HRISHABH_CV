@@ -21,6 +21,7 @@ import { AchievementsDivision } from './components/divisions/AchievementsDivisio
 import { GoalsDivision } from './components/divisions/GoalsDivision';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
+import { CommandPalette } from './components/CommandPalette';
 
 const LetsConnectDivision = lazy(() =>
   import('./components/divisions/LetsConnectDivision').then((m) => ({
@@ -45,7 +46,20 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [projectCategoryFilter, setProjectCategoryFilter] = useState<string>('all');
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState<boolean>(false);
   const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+
+  // Global Ctrl+K / Cmd+K shortcut for quick navigation palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Sync URL hash -> active section (supports browser back/forward & deep links)
   useEffect(() => {
@@ -194,6 +208,7 @@ export default function App() {
                 <TopNav
                   activeSection={activeSection}
                   onSelectSection={handleSelectSection}
+                  onOpenCommandPalette={() => setIsPaletteOpen(true)}
                 />
               </div>
 
@@ -260,6 +275,15 @@ export default function App() {
         <ResumeModal
           isOpen={isResumeOpen}
           onClose={() => setIsResumeOpen(false)}
+        />
+
+        {/* Quick Navigation Command Palette (Ctrl+K / Cmd+K) */}
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onSelectSection={handleSelectSection}
+          onSelectProject={(p) => setSelectedProject(p)}
+          onOpenResume={() => setIsResumeOpen(true)}
         />
       </div>
     </MotionConfig>

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { DivisionWrapper } from './DivisionWrapper';
 import { PROJECTS_DATA } from '../../data/portfolioData';
 import { Project } from '../../types';
-import { Star, ExternalLink, Github, Layers } from 'lucide-react';
+import { Star, ExternalLink, Github, Layers, Search, X } from 'lucide-react';
 
 interface ProjectsDivisionProps {
   onSelectProject: (project: Project) => void;
@@ -30,6 +30,7 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
   initialCategory = 'all',
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   useEffect(() => {
     setSelectedCategory(initialCategory || 'all');
@@ -50,10 +51,21 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
     ];
   }, []);
 
-  const filteredProjects =
-    selectedCategory === 'all'
-      ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PROJECTS_DATA.filter((p) => {
+      const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
+      if (!matchesCat) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedCategory, searchQuery]);
 
   return (
     <DivisionWrapper
@@ -64,8 +76,31 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
       badgeText={`${filteredProjects.length} OF ${PROJECTS_DATA.length} REPOS`}
     >
       <div className="space-y-4">
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        {/* Search + Category Filters */}
+        <div className="space-y-2.5">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-[#8c6b23] dark:text-[#d4af37] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              id="projects-search-input"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter projects by name, tech, or topic (e.g. CUDA, RISC-V, FastAPI)..."
+              className="w-full pl-9 pr-8 py-2 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] focus:border-[#b89047] dark:focus:border-[#d4af37] focus:outline-none text-xs text-[#0a0a0a] dark:text-[#f5f5f5] placeholder-[#5f5f5f] dark:placeholder-[#9ca3af] transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear project search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded text-[#555555] dark:text-[#a0a0a0] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -92,9 +127,27 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
               </button>
             );
           })}
+          </div>
         </div>
 
         {/* Projects Grid */}
+        {filteredProjects.length === 0 ? (
+          <div className="py-10 px-4 text-center rounded-xl border border-dashed border-[#e8dfcf] dark:border-[#2a261c] bg-[#faf8f2] dark:bg-[#141414] space-y-2">
+            <p className="text-xs text-[#444444] dark:text-[#cccccc]">
+              No projects match &ldquo;{searchQuery}&rdquo;{selectedCategory !== 'all' ? ` in ${selectedCategory}` : ''}.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-white dark:bg-[#1e1e1e] border border-[#c5a059]/50 dark:border-[#d4af37]/50 text-[#8c6b23] dark:text-[#d4af37] cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
@@ -221,6 +274,7 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
             })}
           </AnimatePresence>
         </div>
+        )}
       </div>
     </DivisionWrapper>
   );
