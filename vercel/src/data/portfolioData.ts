@@ -99,7 +99,7 @@ export const PROFILE_DATA: ProfileInfo = {
   "status": "B.Tech ECE (AI & ML), AKTU, class of 2028",
   "phone": "+91 9117785976",
   "email": "krhrishabh14@gmail.com",
-  "location": "Ahmedabad / Patna, India",
+  "location": "Prayagraj, India",
   "timezone": "IST (UTC+5:30)",
   "bio": "B.Tech student in Electronics & Communication Engineering (AI & ML) at AKTU, building across embedded systems, low-level systems, GPU computing and applied AI.",
   "summary": "Diploma in Electronics Engineering from IERT Prayagraj, with work experience in semiconductor manufacturing and battery systems maintenance. Currently focused on C/C++, CUDA, embedded Linux, RISC-V RTL design and RAG / edge AI pipelines.",

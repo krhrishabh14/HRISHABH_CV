@@ -256,7 +256,7 @@ FN:${profile.name}
 TITLE:${profile.title}
 TEL;TYPE=CELL:${profile.phone}
 EMAIL:${profile.email}
-ADR;TYPE=WORK:;;${profile.location};;;India
+ADR;TYPE=WORK:;;Prayagraj;;;India
 NOTE:ECE (AI & ML) student working on embedded systems, GPU computing and applied AI.
 END:VCARD`;
 

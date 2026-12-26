@@ -238,7 +238,7 @@ export default function App() {
               </span>
             </div>
             <div className="flex items-center gap-3 text-[10px] font-mono text-[#666666] dark:text-[#999999]">
-              <span>Ahmedabad / Patna, India</span>
+              <span>Prayagraj, India</span>
               <span>•</span>
               <span className="text-[#8c6b23] dark:text-[#d4af37] uppercase tracking-wider font-bold">
                 View: {activeLabel}
