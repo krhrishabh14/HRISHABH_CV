@@ -16,8 +16,8 @@ const STATUS_STYLES: Record<Project['status'], { badge: string; dot: string }> =
     dot: 'bg-emerald-500',
   },
   'Open Source': {
-    badge: 'bg-[#f5eef9] dark:bg-[#412653] text-[#412653] dark:text-[#d174d2] border-[#d174d2]/50 dark:border-[#d174d2]/50',
-    dot: 'bg-[#e0563f] dark:bg-[#d174d2]',
+    badge: 'bg-[#fcf8ef] dark:bg-[#1c180f] text-[#8c6b23] dark:text-[#d4af37] border-[#c5a059]/50 dark:border-[#d4af37]/50',
+    dot: 'bg-[#b89047] dark:bg-[#d4af37]',
   },
   'In Progress': {
     badge: 'bg-amber-50 dark:bg-amber-950/35 text-amber-800 dark:text-amber-300 border-amber-300/70 dark:border-amber-700/60',
@@ -75,16 +75,16 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`relative text-[10px] uppercase tracking-[0.14em] px-2.5 sm:px-3 py-1.5 rounded-xl font-bold transition-colors select-none cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'text-[#412653] dark:text-[#ffffff] border-2 border-[#e0563f] dark:border-[#d174d2] bg-[#f5eef9] dark:bg-[#412653] shadow-xs'
-                    : 'text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/20 bg-white dark:bg-[#3f567f] hover:bg-[#f2ebf7] dark:hover:bg-[#2b1e39]'
+                    ? 'text-[#0a0a0a] dark:text-[#ffffff] border-2 border-[#b89047] dark:border-[#d4af37] bg-[#fcf8ef] dark:bg-[#1c180f] shadow-xs'
+                    : 'text-[#555555] dark:text-[#a8a8a8] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#2a261c] bg-white dark:bg-[#121212] hover:bg-[#faf7f0] dark:hover:bg-[#1c1c1c]'
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`text-[9px] font-mono px-1.5 py-0.2 rounded-full ${
                     isActive
-                      ? 'bg-[#d174d2]/20 dark:bg-[#d174d2]/25 text-[#412653] dark:text-[#d174d2]'
-                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#56476d] dark:text-white/75'
+                      ? 'bg-[#b89047]/20 dark:bg-[#d4af37]/25 text-[#8c6b23] dark:text-[#e5c158]'
+                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#666666] dark:text-[#999999]'
                   }`}
                 >
                   {cat.count}
@@ -108,19 +108,19 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.18 }}
                   onClick={() => onSelectProject(project)}
-                  className="p-4 md:p-5 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 hover:border-[#d174d2] dark:hover:border-[#d174d2] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-3.5 group relative overflow-hidden cursor-pointer"
+                  className="p-4 md:p-5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-3.5 group relative overflow-hidden cursor-pointer"
                 >
                   {/* Top row */}
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[9px] font-mono uppercase tracking-[0.16em] px-2 py-0.5 rounded bg-white dark:bg-[#3f567f] text-[#412653] dark:text-[#d174d2] border border-[#d174d2]/40 dark:border-white/30 font-bold shadow-xs">
+                      <span className="text-[9px] font-mono uppercase tracking-[0.16em] px-2 py-0.5 rounded bg-white dark:bg-[#1e1e1e] text-[#8c6b23] dark:text-[#d4af37] border border-[#c5a059]/40 dark:border-[#d4af37]/40 font-bold shadow-xs">
                         {project.category}
                       </span>
 
                       <div className="flex items-center gap-1.5">
                         {project.stars && (
-                          <span className="flex items-center gap-1 text-[10px] font-mono text-[#412653] dark:text-[#d174d2] bg-white dark:bg-[#3f567f] border border-[#d174d2]/50 dark:border-[#d174d2]/50 px-2 py-0.5 rounded font-bold shadow-xs">
-                            <Star className="w-3 h-3 fill-[#e0563f] dark:fill-[#d174d2] text-[#e0563f] dark:text-[#d174d2]" />
+                          <span className="flex items-center gap-1 text-[10px] font-mono text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#1e1e1e] border border-[#c5a059]/50 dark:border-[#d4af37]/50 px-2 py-0.5 rounded font-bold shadow-xs">
+                            <Star className="w-3 h-3 fill-[#b89047] dark:fill-[#d4af37] text-[#b89047] dark:text-[#d4af37]" />
                             {project.stars}
                           </span>
                         )}
@@ -134,38 +134,38 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                     </div>
 
                     <div>
-                      <h3 className="text-base md:text-lg font-serif font-bold text-[#412653] dark:text-[#ffffff] group-hover:text-[#412653] dark:group-hover:text-[#d174d2] transition-colors leading-snug">
+                      <h3 className="text-base md:text-lg font-serif font-bold text-[#0a0a0a] dark:text-[#ffffff] group-hover:text-[#8c6b23] dark:group-hover:text-[#d4af37] transition-colors leading-snug">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-[#412653] dark:text-[#d174d2] font-semibold mt-0.5">
+                      <p className="text-xs text-[#8c6b23] dark:text-[#d4af37] font-semibold mt-0.5">
                         {project.tagline}
                       </p>
                     </div>
 
-                    <p className="text-xs text-[#3f567f] dark:text-white/85 leading-relaxed font-normal">
+                    <p className="text-xs text-[#333333] dark:text-[#cccccc] leading-relaxed font-normal">
                       {project.description}
                     </p>
                   </div>
 
                   {/* Benchmark highlight */}
                   {project.metrics && (
-                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 text-xs font-mono flex flex-wrap items-center justify-between gap-2 text-[#3f567f] dark:text-white/90 shadow-xs">
-                      <span className="text-[10px] text-[#56476d] dark:text-white/75 uppercase tracking-wider font-semibold">
+                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#1c1c1c] border border-[#e8dfcf] dark:border-[#2a261c] text-xs font-mono flex flex-wrap items-center justify-between gap-2 text-[#333333] dark:text-[#e0e0e0] shadow-xs">
+                      <span className="text-[10px] text-[#666666] dark:text-[#999999] uppercase tracking-wider font-semibold">
                         Benchmark
                       </span>
-                      <span className="text-[#412653] dark:text-[#d174d2] font-bold">
+                      <span className="text-[#8c6b23] dark:text-[#d4af37] font-bold">
                         {project.metrics}
                       </span>
                     </div>
                   )}
 
                   {/* Tags & Action Buttons */}
-                  <div className="space-y-2.5 pt-2 border-t border-[#dfd2e8] dark:border-white/20">
+                  <div className="space-y-2.5 pt-2 border-t border-[#e8dfcf] dark:border-[#2a261c]">
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#3f567f] text-[#3f567f] dark:text-white/80 border border-[#dfd2e8] dark:border-white/20 font-medium"
+                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-white dark:bg-[#1e1e1e] text-[#555555] dark:text-[#a8a8a8] border border-[#e8dfcf] dark:border-[#2a261c] font-medium"
                         >
                           {tag}
                         </span>
@@ -180,9 +180,9 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                           e.stopPropagation();
                           onSelectProject(project);
                         }}
-                        className="text-[10px] uppercase tracking-[0.14em] font-bold text-[#412653] dark:text-[#ffffff] hover:text-[#412653] dark:hover:text-[#d174d2] flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white dark:bg-[#352046] hover:bg-[#f2ebf7] dark:hover:bg-[#39284b] border-2 border-[#d174d2]/60 dark:border-[#d174d2]/50 hover:border-[#e0563f] dark:hover:border-[#d174d2] transition-all active:scale-95 cursor-pointer shadow-xs"
+                        className="text-[10px] uppercase tracking-[0.14em] font-bold text-[#0a0a0a] dark:text-[#f5f5f5] hover:text-[#8c6b23] dark:hover:text-[#d4af37] flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-white dark:bg-[#1c1c1c] hover:bg-[#faf7f0] dark:hover:bg-[#252525] border-2 border-[#c5a059]/60 dark:border-[#d4af37]/50 hover:border-[#b89047] dark:hover:border-[#d4af37] transition-all active:scale-95 cursor-pointer shadow-xs"
                       >
-                        <Layers className="w-3.5 h-3.5 text-[#e0563f] dark:text-[#d174d2]" />
+                        <Layers className="w-3.5 h-3.5 text-[#b89047] dark:text-[#d4af37]" />
                         <span>Inspect Architecture</span>
                       </button>
 
@@ -193,7 +193,7 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="p-1.5 rounded-lg bg-white dark:bg-[#3f567f] hover:bg-[#f2ebf7] dark:hover:bg-[#39284b] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/20 transition-colors shadow-xs"
+                            className="p-1.5 rounded-lg bg-white dark:bg-[#1e1e1e] hover:bg-[#faf7f0] dark:hover:bg-[#252525] text-[#444444] dark:text-[#aaaaaa] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#2a261c] transition-colors shadow-xs"
                             title="GitHub Repository"
                             aria-label={`Open ${project.title} on GitHub`}
                           >
@@ -206,7 +206,7 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#e0563f] hover:bg-[#c94731] text-[#ffffff] text-[10px] font-bold uppercase tracking-wider border border-[#e0563f] transition-colors shadow-xs"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#c5a059] dark:bg-[#d4af37] hover:bg-[#b89047] dark:hover:bg-[#e5c158] text-[#0a0a0a] text-[10px] font-bold uppercase tracking-wider border border-[#b89047] dark:border-[#d4af37] transition-colors shadow-xs"
                             title="Open Live Demo"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />

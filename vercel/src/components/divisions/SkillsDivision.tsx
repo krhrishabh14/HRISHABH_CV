@@ -57,16 +57,16 @@ export const SkillsDivision: React.FC = () => {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`text-[10px] uppercase tracking-[0.14em] px-3 py-1.5 rounded-xl font-bold transition-all select-none cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-[#f5eef9] dark:bg-[#412653] text-[#412653] dark:text-[#ffffff] shadow-xs border-2 border-[#e0563f] dark:border-[#d174d2]'
-                    : 'bg-white dark:bg-[#3f567f] text-[#3f567f] dark:text-white/80 hover:text-[#412653] dark:hover:text-[#ffffff] border border-[#dfd2e8] dark:border-white/20 hover:bg-[#f2ebf7] dark:hover:bg-[#2b1e39]'
+                    ? 'bg-[#fcf8ef] dark:bg-[#1c180f] text-[#0a0a0a] dark:text-[#ffffff] shadow-xs border-2 border-[#b89047] dark:border-[#d4af37]'
+                    : 'bg-white dark:bg-[#121212] text-[#555555] dark:text-[#a8a8a8] hover:text-[#0a0a0a] dark:hover:text-[#ffffff] border border-[#e8dfcf] dark:border-[#2a261c] hover:bg-[#faf7f0] dark:hover:bg-[#1c1c1c]'
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`text-[9px] font-mono px-1.5 rounded-full ${
                     isActive
-                      ? 'bg-[#d174d2]/20 dark:bg-[#d174d2]/25 text-[#412653] dark:text-[#d174d2]'
-                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#56476d] dark:text-white/75'
+                      ? 'bg-[#b89047]/20 dark:bg-[#d4af37]/25 text-[#8c6b23] dark:text-[#e5c158]'
+                      : 'bg-[#f4efe4] dark:bg-[#1f1f1f] text-[#666666] dark:text-[#999999]'
                   }`}
                 >
                   {cat.count}
@@ -84,17 +84,17 @@ export const SkillsDivision: React.FC = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.03 }}
-              className="p-4 rounded-xl bg-[#f5f1f8] dark:bg-[#352046] border border-[#dfd2e8] dark:border-white/20 hover:border-[#d174d2] dark:hover:border-[#d174d2] shadow-xs transition-all space-y-2 group"
+              className="p-4 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs transition-all space-y-2 group"
             >
               <div className="flex items-start justify-between gap-2">
-                <h4 className="text-xs md:text-sm font-bold text-[#412653] dark:text-[#ffffff] group-hover:text-[#412653] dark:group-hover:text-[#d174d2] leading-snug transition-colors">
+                <h4 className="text-xs md:text-sm font-bold text-[#0a0a0a] dark:text-[#f5f5f5] group-hover:text-[#8c6b23] dark:group-hover:text-[#d4af37] leading-snug transition-colors">
                   {skill.name}
                 </h4>
-                <span className="text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-[#3f567f] text-[#412653] dark:text-[#d174d2] border border-[#d174d2]/40 dark:border-white/30 font-bold flex-shrink-0">
+                <span className="text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-[#1e1e1e] text-[#8c6b23] dark:text-[#d4af37] border border-[#c5a059]/40 dark:border-[#d4af37]/40 font-bold flex-shrink-0">
                   {categoryLabels[skill.category] || skill.category}
                 </span>
               </div>
-              <p className="text-xs text-[#3f567f] dark:text-white/85 leading-relaxed font-normal">
+              <p className="text-xs text-[#444444] dark:text-[#cccccc] leading-relaxed font-normal">
                 {skill.highlight}
               </p>
             </motion.div>

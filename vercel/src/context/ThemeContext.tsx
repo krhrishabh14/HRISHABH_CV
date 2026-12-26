@@ -13,14 +13,15 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
+    // Check localStorage first
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('portfolio_theme') as Theme | null;
       if (savedTheme === 'dark' || savedTheme === 'light') {
         return savedTheme;
       }
     }
-    // Default to 'dark' so Deep Purple (#412653) + Slate Blue (#3F567F) lead the palette
-    return 'dark';
+    // Default to 'light' to match the custom white & gold theme request
+    return 'light';
   });
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
     const metaTheme = document.getElementById('meta-theme-color');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#412653' : '#f8f5fa');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070707' : '#fbfbf9');
     }
     localStorage.setItem('portfolio_theme', theme);
   }, [theme]);

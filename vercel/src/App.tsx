@@ -149,7 +149,7 @@ export default function App() {
         return (
           <Suspense
             fallback={
-              <div className="w-full lg:h-full rounded-2xl bg-white dark:bg-[#3f567f] border border-[#d174d2]/30 dark:border-white/25 flex items-center justify-center p-8 text-xs font-mono text-[#3f567f] dark:text-white/80">
+              <div className="w-full lg:h-full rounded-2xl bg-white dark:bg-[#0e0e0e] border border-[#c5a059]/30 dark:border-[#d4af37]/30 flex items-center justify-center p-8 text-xs font-mono text-[#555555] dark:text-[#a8a8a8]">
                 Loading contact panel...
               </div>
             }
@@ -173,7 +173,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#f8f5fa] dark:bg-[#412653] text-[#412653] dark:text-[#ffffff] relative font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#d174d2]/25 dark:selection:bg-[#d174d2]/35 selection:text-[#412653] dark:selection:text-[#f7d8f8] transition-colors duration-300">
+      <div className="min-h-screen bg-[#fbfbf9] dark:bg-[#070707] text-[#0a0a0a] dark:text-[#f5f5f5] relative font-sans selection:bg-[#c5a059]/25 dark:selection:bg-[#d4af37]/35 selection:text-[#684c10] dark:selection:text-[#f7e7b4] transition-colors duration-300">
         {/* Background Parallax and Ambient Golden Glows */}
         <ParallaxBackground />
 
@@ -215,17 +215,17 @@ export default function App() {
           </div>
 
           {/* Footer */}
-          <footer className="mt-2.5 pt-2.5 px-3 pb-1 rounded-xl dark:bg-[#412653]/70 border-t border-[#d174d2]/20 dark:border-white/20 text-center text-xs text-[#3f567f] dark:text-white/80 flex flex-col sm:flex-row items-center justify-between gap-2 flex-shrink-0">
+          <footer className="mt-2.5 pt-2.5 border-t border-[#c5a059]/20 dark:border-[#d4af37]/20 text-center text-xs text-[#555555] dark:text-[#a0a0a0] flex flex-col sm:flex-row items-center justify-between gap-2 flex-shrink-0">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e0563f]" />
-              <span className="font-mono text-[#3f567f] dark:text-white/85 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#b89047] dark:bg-[#d4af37]" />
+              <span className="font-mono text-[#444444] dark:text-[#cccccc] font-medium">
                 Hrishabh Kumar &copy; {new Date().getFullYear()} — ECE (AI &amp; ML)
               </span>
             </div>
-            <div className="flex items-center gap-3 text-[10px] font-mono text-[#56476d] dark:text-white/75">
+            <div className="flex items-center gap-3 text-[10px] font-mono text-[#666666] dark:text-[#999999]">
               <span>Ahmedabad / Patna, India</span>
               <span>•</span>
-              <span className="text-[#412653] dark:text-[#e0563f] uppercase tracking-wider font-bold">
+              <span className="text-[#8c6b23] dark:text-[#d4af37] uppercase tracking-wider font-bold">
                 View: {activeLabel}
               </span>
             </div>
@@ -242,7 +242,7 @@ export default function App() {
               exit={{ opacity: 0, scale: 0.8, y: 10 }}
               onClick={scrollToTop}
               aria-label="Scroll back to top"
-              className="lg:hidden fixed bottom-5 right-5 z-40 p-3 rounded-full bg-white/95 dark:bg-[#352046]/95 hover:bg-[#f0eaf5] dark:hover:bg-[#322344] text-[#412653] dark:text-[#d174d2] shadow-xl shadow-[#d174d2]/20 dark:shadow-[#000000]/60 border border-[#d174d2]/40 dark:border-white/30 backdrop-blur-sm transition-all active:scale-90 flex items-center justify-center cursor-pointer"
+              className="lg:hidden fixed bottom-5 right-5 z-40 p-3 rounded-full bg-white/95 dark:bg-[#151515]/95 hover:bg-[#f7f5ee] dark:hover:bg-[#202020] text-[#8c6b23] dark:text-[#d4af37] shadow-xl shadow-[#c5a059]/20 dark:shadow-[#000000]/60 border border-[#c5a059]/40 dark:border-[#d4af37]/40 backdrop-blur-sm transition-all active:scale-90 flex items-center justify-center cursor-pointer"
             >
               <ArrowUp className="w-5 h-5" />
             </motion.button>
