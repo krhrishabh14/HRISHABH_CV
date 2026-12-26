@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import confetti from 'canvas-confetti';
 import { DivisionWrapper } from './DivisionWrapper';
 import { ACHIEVEMENTS_DATA } from '../../data/portfolioData';
-import { Trophy, Calendar } from 'lucide-react';
+import { Trophy, Calendar, Sparkles } from 'lucide-react';
 
 export const AchievementsDivision: React.FC = () => {
   const triggerConfetti = (e: React.MouseEvent) => {
@@ -12,10 +12,10 @@ export const AchievementsDivision: React.FC = () => {
     const y = (rect.top + rect.height / 2) / window.innerHeight;
 
     confetti({
-      particleCount: 40,
-      spread: 60,
+      particleCount: 45,
+      spread: 65,
       origin: { x, y },
-      colors: ['#b89047', '#c5a059', '#111111', '#e8dfcf'],
+      colors: ['#b89047', '#c5a059', '#d4af37', '#e8dfcf'],
     });
   };
 
@@ -23,7 +23,7 @@ export const AchievementsDivision: React.FC = () => {
     <DivisionWrapper
       id="achievements"
       title="ACHIEVEMENTS"
-      subtitle="Hackathons"
+      subtitle="Hackathons and milestones"
       iconName="Trophy"
       badgeText="HACKATHONS"
     >
@@ -33,6 +33,7 @@ export const AchievementsDivision: React.FC = () => {
             key={item.id}
             onClick={triggerConfetti}
             whileHover={{ scale: 1.01 }}
+            title="Click to celebrate!"
             className="p-4 md:p-5 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group relative overflow-hidden"
           >
             {/* Subtle glow on hover */}
@@ -53,7 +54,7 @@ export const AchievementsDivision: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-[#555555] dark:text-[#aaaaaa]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#555555] dark:text-[#aaaaaa]">
                   <span className="font-semibold text-[#333333] dark:text-[#cccccc]">{item.organization}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1 font-mono text-[10px]">
@@ -68,16 +69,22 @@ export const AchievementsDivision: React.FC = () => {
               </div>
             </div>
 
-            {item.metric && (
-              <div className="flex md:flex-col items-center md:items-end justify-between md:justify-center border-t md:border-t-0 md:border-l border-[#e8dfcf] dark:border-[#2a261c] pt-2 md:pt-0 md:pl-4 flex-shrink-0">
-                <span className="text-[9px] text-[#666666] dark:text-[#999999] uppercase tracking-[0.2em] font-bold">
-                  Impact Rank
-                </span>
-                <span className="text-xs font-mono font-bold text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#1e1e1e] px-2 py-0.5 rounded border border-[#c5a059]/50 dark:border-[#d4af37]/50 shadow-xs">
-                  {item.metric}
-                </span>
-              </div>
-            )}
+            <div className="flex md:flex-col items-center md:items-end justify-between md:justify-center gap-1.5 border-t md:border-t-0 md:border-l border-[#e8dfcf] dark:border-[#2a261c] pt-2 md:pt-0 md:pl-4 flex-shrink-0">
+              {item.metric && (
+                <>
+                  <span className="text-[9px] text-[#666666] dark:text-[#999999] uppercase tracking-[0.2em] font-bold">
+                    Impact Rank
+                  </span>
+                  <span className="text-xs font-mono font-bold text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#1e1e1e] px-2 py-0.5 rounded border border-[#c5a059]/50 dark:border-[#d4af37]/50 shadow-xs">
+                    {item.metric}
+                  </span>
+                </>
+              )}
+              <span className="inline-flex items-center gap-1 text-[9px] font-mono text-[#8c6b23] dark:text-[#d4af37] opacity-80 group-hover:opacity-100">
+                <Sparkles className="w-3 h-3" />
+                <span>Tap to celebrate</span>
+              </span>
+            </div>
           </motion.div>
         ))}
       </div>

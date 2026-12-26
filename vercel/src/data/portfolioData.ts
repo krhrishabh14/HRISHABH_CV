@@ -78,7 +78,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     "id": "lets-connect",
-    "label": "LETS CONNECT",
+    "label": "LET'S CONNECT",
     "shortDesc": "Send a message",
     "iconName": "Mail",
     "row": 2

@@ -1,38 +1,76 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // Inquiries collection (Contact Form submissions from visitors)
-    match /inquiries/{inquiryId} {
-      allow create: if request.resource.data.name is string &&
-        request.resource.data.email is string &&
-        request.resource.data.message is string;
-      
-      // Messages hold visitor names and emails: read them in the Firebase console only
-      allow read: if false;
-      allow update, delete: if false;
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 120 &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
     }
 
-    // Endorsements & Guestbook collection (Visitor notes)
+    function isNonEmptyString(val, maxLen) {
+      return val is string &&
+        val.trim().size() > 0 &&
+        val.size() <= maxLen;
+    }
+
+    // Inquiries collection (Contact Form submissions from visitors)
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'email', 'topic', 'message', 'userId', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'name', 'email', 'topic', 'message', 'status', 'createdAt'
+        ]) &&
+        isNonEmptyString(request.resource.data.name, 80) &&
+        isValidEmail(request.resource.data.email) &&
+        isNonEmptyString(request.resource.data.topic, 80) &&
+        isNonEmptyString(request.resource.data.message, 1500) &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time &&
+        (!('userId' in request.resource.data) || (
+          request.resource.data.userId is string &&
+          request.resource.data.userId.size() <= 128
+        ));
+
+      // Messages hold visitor names and emails: read them in the Firebase console only
+      allow read, update, delete: if false;
+    }
+
+    // Endorsements & Guestbook collection (Visitor notes — visible immediately)
     match /endorsements/{endorsementId} {
       allow read: if true;
-      
-      allow create: if request.resource.data.name is string &&
-        request.resource.data.note is string;
-        
+
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'role', 'relationship', 'note', 'rating', 'userId', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasAll([
+          'name', 'role', 'relationship', 'note', 'rating', 'createdAt'
+        ]) &&
+        isNonEmptyString(request.resource.data.name, 80) &&
+        isNonEmptyString(request.resource.data.role, 100) &&
+        isNonEmptyString(request.resource.data.relationship, 60) &&
+        isNonEmptyString(request.resource.data.note, 800) &&
+        request.resource.data.rating is int &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        request.resource.data.createdAt == request.time &&
+        (!('userId' in request.resource.data) || (
+          request.resource.data.userId is string &&
+          request.resource.data.userId.size() <= 128
+        ));
+
       allow update, delete: if false;
     }
 
     // Persistent Profile & Avatar (Read-only for all visitors)
     match /profile/{profileId} {
-      // Anyone can view the published portfolio profile & avatar
       allow read: if true;
-      
-      // Locked down: Visitors cannot modify or overwrite the owner profile
       allow write: if false;
     }
 
-    // Fallback: deny all other writes
+    // Fallback: deny all other access
     match /{document=**} {
       allow read, write: if false;
     }

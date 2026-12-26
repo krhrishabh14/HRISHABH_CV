@@ -1,8 +1,5 @@
 {
   "name": "Hrishabh Kumar - Portfolio",
-  "description": "Modern minimalist white & gold single-sheet portfolio for Hrishabh Kumar, ECE (AI & ML) student, featuring scrollable divisions, crisp black typography, and smooth parallax transition effects.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "description": "Single-sheet portfolio for Hrishabh Kumar, ECE (AI & ML) student working on embedded systems, GPU computing, RISC-V RTL and applied AI.",
+  "requestFramePermissions": []
 }

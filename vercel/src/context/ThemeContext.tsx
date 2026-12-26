@@ -35,6 +35,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       root.classList.add('light');
       root.style.colorScheme = 'light';
     }
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070707' : '#fbfbf9');
+    }
     localStorage.setItem('portfolio_theme', theme);
   }, [theme]);
 

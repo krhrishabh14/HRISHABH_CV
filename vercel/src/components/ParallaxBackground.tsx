@@ -1,49 +1,44 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import React, { useEffect } from 'react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 
 export const ParallaxBackground: React.FC = () => {
   const { scrollY } = useScroll();
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 70, damping: 24, mass: 0.5 });
 
+  const xGlow1 = useTransform(smoothX, (v) => v * 1.2);
+  const xGlow2 = useTransform(smoothX, (v) => v * -1.0);
+  const xGlow3 = useTransform(smoothX, (v) => v * 0.7);
   const y1 = useTransform(scrollY, [0, 2000], [0, -200]);
   const y2 = useTransform(scrollY, [0, 2000], [0, -350]);
   const y3 = useTransform(scrollY, [0, 2000], [0, -120]);
   const rotate1 = useTransform(scrollY, [0, 2000], [0, 30]);
-  const opacityGrid = useTransform(scrollY, [0, 1000], [0.18, 0.10]);
+  const opacityGrid = useTransform(scrollY, [0, 1000], [0.18, 0.1]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      setMousePos({ x, y });
+      mouseX.set((e.clientX / window.innerWidth - 0.5) * 20);
+      mouseY.set((e.clientY / window.innerHeight - 0.5) * 20);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+  }, [mouseX, mouseY]);
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#fbfbf9] dark:bg-[#070707] transition-colors duration-300">
       {/* Dynamic ambient radial gradients in champagne gold / metallic amber */}
       <motion.div
-        style={{
-          y: y1,
-          x: mousePos.x * 1.2,
-        }}
+        style={{ y: y1, x: xGlow1 }}
         className="absolute -top-40 -left-40 w-[650px] h-[650px] rounded-full bg-[#c5a059]/[0.08] dark:bg-[#d4af37]/[0.07] blur-[130px]"
       />
       <motion.div
-        style={{
-          y: y2,
-          x: mousePos.x * -1.0,
-        }}
+        style={{ y: y2, x: xGlow2 }}
         className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-[#d4af37]/[0.06] dark:bg-[#e5c158]/[0.05] blur-[140px]"
       />
       <motion.div
-        style={{
-          y: y3,
-          x: mousePos.x * 0.7,
-        }}
+        style={{ y: y3, x: xGlow3 }}
         className="absolute bottom-10 left-1/4 w-[500px] h-[500px] rounded-full bg-[#b89047]/[0.06] dark:bg-[#b89047]/[0.06] blur-[120px]"
       />
 

@@ -29,16 +29,14 @@ export const LanguagesDivision: React.FC = () => {
                 key={lang.name}
                 className="p-4 rounded-xl bg-[#faf8f2] dark:bg-[#141414] border border-[#e8dfcf] dark:border-[#2a261c] hover:border-[#c5a059] dark:hover:border-[#d4af37] shadow-xs transition-all space-y-2.5"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h4 className="text-sm font-bold text-[#0a0a0a] dark:text-[#f5f5f5] flex items-center gap-2">
-                      {lang.name}
-                    </h4>
-                    <p className="text-[10px] text-[#8c6b23] dark:text-[#d4af37] uppercase tracking-wider font-bold">
-                      {lang.proficiency}
-                    </p>
-                  </div>
-                  </div>
+                <div className="space-y-0.5">
+                  <h4 className="text-sm font-bold text-[#0a0a0a] dark:text-[#f5f5f5] flex items-center gap-2">
+                    {lang.name}
+                  </h4>
+                  <p className="text-[10px] text-[#8c6b23] dark:text-[#d4af37] uppercase tracking-wider font-bold">
+                    {lang.proficiency}
+                  </p>
+                </div>
 
                 <p className="text-xs text-[#444444] dark:text-[#cccccc] leading-relaxed font-normal">
                   {lang.context}

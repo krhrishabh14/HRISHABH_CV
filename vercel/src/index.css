@@ -38,7 +38,7 @@
   .dark * {
     border-color: rgba(212, 175, 55, 0.2);
   }
-  
+
   html {
     background-color: var(--bg);
   }
@@ -46,8 +46,14 @@
   body {
     background-color: var(--bg);
     color: var(--text-p);
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Clear keyboard focus ring matching the champagne-gold theme */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
@@ -56,17 +62,22 @@
 }
 
 /* Custom sleek scrollbar for light and dark */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #d8c49e transparent;
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: #3e382b transparent;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f1e8;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: #121212;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -118,4 +129,51 @@
 
 .dark .card-sophisticated:hover {
   border-color: rgba(212, 175, 55, 0.6);
+}
+
+/* Crisp print output: only print the Resume / CV modal content */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  body.resume-printing > #root > div > :not(#resume-modal-root) {
+    display: none !important;
+  }
+
+  #resume-modal-root {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  #resume-modal-card {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+  }
+
+  #resume-print-canvas {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
 }
