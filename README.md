@@ -74,7 +74,6 @@ The site runs at `http://localhost:3000`.
 ```text
 HRISHABH_CV/
 ├── vercel/   # Current site
-├── online/   # Earlier version, not maintained (contains placeholder content)
 ├── docs/     # README images
 └── README.md
 ```
