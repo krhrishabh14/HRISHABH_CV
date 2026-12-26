@@ -35,7 +35,9 @@ const VALID_SECTIONS = new Set<SectionId>(NAV_ITEMS.map((item) => item.id));
 function getInitialSection(): SectionId {
   if (typeof window === 'undefined') return 'about';
   const hash = window.location.hash.replace('#', '') as SectionId;
-  return VALID_SECTIONS.has(hash) ? hash : 'about';
+  if (VALID_SECTIONS.has(hash)) return hash;
+  const pathSection = window.location.pathname.replace(/^\/+|\/+$/g, '') as SectionId;
+  return VALID_SECTIONS.has(pathSection) ? pathSection : 'about';
 }
 
 export default function App() {

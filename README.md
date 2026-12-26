@@ -4,7 +4,7 @@
 
 ### Personal Portfolio · Embedded Systems · GPU Computing · Applied AI
 
-[![Live Site](https://img.shields.io/badge/Live_Site-Visit-C5A059?style=for-the-badge&logo=vercel&logoColor=white)](https://hrishabhfoliovercel.vercel.app)
+[![Live Site](https://img.shields.io/badge/Live_Site-Visit-E0563F?style=for-the-badge&logo=vercel&logoColor=white)](https://www.hrishabhfolio.online)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/hrishabh-kumar-01b941282)
 [![LeetCode](https://img.shields.io/badge/LeetCode-Profile-FFA116?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/hrishabh_ece/)
 [![Email](https://img.shields.io/badge/Email-Write-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:krhrishabh14@gmail.com)
@@ -15,7 +15,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white)
 
-<a href="https://hrishabhfoliovercel.vercel.app"><img src="docs/preview.png" alt="Portfolio preview" width="90%"></a>
+<a href="https://www.hrishabhfolio.online"><img src="docs/preview.png" alt="Portfolio preview" width="90%"></a>
 
 </div>
 
