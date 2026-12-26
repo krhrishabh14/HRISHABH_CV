@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Inquiries collection (Contact Form submissions from visitors)
+    match /inquiries/{inquiryId} {
+      allow create: if request.resource.data.name is string &&
+        request.resource.data.email is string &&
+        request.resource.data.message is string;
+      
+      allow read: if true;
+      allow update, delete: if false;
+    }
+
+    // Endorsements & Guestbook collection (Visitor notes)
+    match /endorsements/{endorsementId} {
+      allow read: if true;
+      
+      allow create: if request.resource.data.name is string &&
+        request.resource.data.note is string;
+        
+      allow update, delete: if false;
+    }
+
+    // Persistent Profile & Avatar (Read-only for all visitors)
+    match /profile/{profileId} {
+      // Anyone can view the published portfolio profile & avatar
+      allow read: if true;
+      
+      // Locked down: Visitors cannot modify or overwrite the owner profile
+      allow write: if false;
+    }
+
+    // Fallback: deny all other writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
