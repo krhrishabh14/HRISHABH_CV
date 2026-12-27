@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { DivisionWrapper } from './DivisionWrapper';
 import { PROJECTS_DATA } from '../../data/portfolioData';
 import { Project } from '../../types';
-import { Star, ExternalLink, Github, Layers, Search, X } from 'lucide-react';
+import { Star, ExternalLink, Github, Layers, Search, X, GitFork } from 'lucide-react';
+import { useGitHubStats, formatRelativeDate } from '../../hooks/useGitHubStats';
 
 interface ProjectsDivisionProps {
   onSelectProject: (project: Project) => void;
@@ -31,6 +32,7 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const { getRepoStats } = useGitHubStats('krhrishabh14');
 
   useEffect(() => {
     setSelectedCategory(initialCategory || 'all');
@@ -152,6 +154,8 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
               const statusStyle = STATUS_STYLES[project.status];
+              const liveStats = getRepoStats(project.githubUrl);
+              const starCount = liveStats ? liveStats.stars : project.stars ? Number(project.stars) : null;
               return (
                 <motion.article
                   key={project.id}
@@ -171,10 +175,10 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                       </span>
 
                       <div className="flex items-center gap-1.5">
-                        {project.stars && (
+                        {starCount !== null && starCount > 0 && (
                           <span className="flex items-center gap-1 text-[10px] font-mono text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#1e1e1e] border border-[#c5a059]/50 dark:border-[#d4af37]/50 px-2 py-0.5 rounded font-bold shadow-xs">
                             <Star className="w-3 h-3 fill-[#b89047] dark:fill-[#d4af37] text-[#b89047] dark:text-[#d4af37]" />
-                            {project.stars}
+                            {starCount}
                           </span>
                         )}
                         <span
@@ -198,6 +202,26 @@ export const ProjectsDivision: React.FC<ProjectsDivisionProps> = ({
                     <p className="text-xs text-[#333333] dark:text-[#cccccc] leading-relaxed font-normal">
                       {project.description}
                     </p>
+
+                    {liveStats && (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-[#5f5f5f] dark:text-[#a8a8a8] pt-0.5">
+                        {liveStats.language && (
+                          <span className="inline-flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#b89047] dark:bg-[#d4af37]" />
+                            {liveStats.language}
+                          </span>
+                        )}
+                        {liveStats.forks > 0 && (
+                          <span className="inline-flex items-center gap-1">
+                            <GitFork className="w-3 h-3" />
+                            {liveStats.forks}
+                          </span>
+                        )}
+                        {liveStats.pushedAt && (
+                          <span>Updated {formatRelativeDate(liveStats.pushedAt)}</span>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   {/* Benchmark highlight */}

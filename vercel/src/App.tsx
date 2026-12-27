@@ -22,6 +22,7 @@ import { GoalsDivision } from './components/divisions/GoalsDivision';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { CommandPalette } from './components/CommandPalette';
+import { NavigationProvider } from './context/NavigationContext';
 
 const LetsConnectDivision = lazy(() =>
   import('./components/divisions/LetsConnectDivision').then((m) => ({
@@ -187,6 +188,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <NavigationProvider navigateTo={handleSelectSection}>
       <div className="min-h-screen bg-[#fbfbf9] dark:bg-[#070707] text-[#0a0a0a] dark:text-[#f5f5f5] relative font-sans selection:bg-[#c5a059]/25 dark:selection:bg-[#d4af37]/35 selection:text-[#684c10] dark:selection:text-[#f7e7b4] transition-colors duration-300">
         {/* Background Parallax and Ambient Golden Glows */}
         <ParallaxBackground />
@@ -286,6 +288,7 @@ export default function App() {
           onOpenResume={() => setIsResumeOpen(true)}
         />
       </div>
+      </NavigationProvider>
     </MotionConfig>
   );
 }

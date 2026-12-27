@@ -180,18 +180,50 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* Metrics & Benchmark */}
               {project.metrics && (
-                <div className="p-3.5 rounded-xl bg-[#faf8f2] dark:bg-[#181818] border border-[#c5a059]/40 dark:border-[#d4af37]/40 flex flex-wrap items-center justify-between gap-2 shadow-xs">
-                  <div>
-                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-[#666666] dark:text-[#a0a0a0] block">
-                      Benchmark
-                    </span>
-                    <span className="text-xs text-[#555555] dark:text-[#888888] font-normal">
-                      As reported in the repository README
+                <div className="p-3.5 rounded-xl bg-[#faf8f2] dark:bg-[#181818] border border-[#c5a059]/40 dark:border-[#d4af37]/40 space-y-3 shadow-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-[#666666] dark:text-[#a0a0a0] block">
+                        Benchmark
+                      </span>
+                      <span className="text-xs text-[#555555] dark:text-[#888888] font-normal">
+                        As reported in the repository README
+                      </span>
+                    </div>
+                    <span className="font-mono text-xs font-bold text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#222222] px-2.5 py-1 rounded border border-[#c5a059]/50 dark:border-[#d4af37]/50 shadow-xs">
+                      {project.metrics}
                     </span>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#8c6b23] dark:text-[#d4af37] bg-white dark:bg-[#222222] px-2.5 py-1 rounded border border-[#c5a059]/50 dark:border-[#d4af37]/50 shadow-xs">
-                    {project.metrics}
-                  </span>
+
+                  {project.id === 'cuda-lib' && (
+                    <div className="space-y-2 pt-2 border-t border-[#e8dfcf] dark:border-[#2a261c]">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[10px] font-mono">
+                          <span className="text-[#555555] dark:text-[#a8a8a8]">OpenMP CPU Baseline</span>
+                          <span className="font-bold text-[#444444] dark:text-[#cccccc]">1x</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-[#e8dfcf] dark:bg-[#262626] overflow-hidden">
+                          <div className="h-full w-[2%] rounded-full bg-[#8c8c8c]" />
+                        </div>
+                      </div>
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[10px] font-mono">
+                          <span className="text-[#0a0a0a] dark:text-[#f5f5f5] font-semibold">
+                            RTX 2050 Tiled 32×32 CUDA GEMM
+                          </span>
+                          <span className="font-bold text-[#8c6b23] dark:text-[#d4af37]">279x (852 GFLOPS)</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-[#e8dfcf] dark:bg-[#262626] overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: '100%' }}
+                            transition={{ duration: 0.65, ease: 'easeOut' }}
+                            className="h-full rounded-full bg-gradient-to-r from-[#b89047] via-[#c5a059] to-[#d4af37]"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
