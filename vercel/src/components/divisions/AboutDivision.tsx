@@ -26,7 +26,7 @@ export const AboutDivision: React.FC<AboutDivisionProps> = ({
     },
     {
       title: 'Low-Level Systems',
-      desc: 'Linux kernel modules and device drivers in C, with DMA, interrupts and concurrency control.',
+      desc: 'Linux kernel modules and character device drivers in C.',
       icon: ShieldCheck,
       tag: 'Linux',
       projectCategory: 'Systems',

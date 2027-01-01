@@ -23,7 +23,7 @@
 
 ## 👋 About
 
-I'm a B.Tech student in **Electronics & Communication Engineering (AI & ML)** at AKTU (class of 2028), with a Diploma in Electronics Engineering from IERT Prayagraj. I work on C/C++, CUDA, embedded Linux, RISC-V RTL design and RAG / edge AI pipelines.
+I'm a B.Tech student in **Electronics & Communication Engineering (AI & ML)** at AKTU (class of 2028), with a Diploma in Electronics Engineering from IERT Prayagraj. I work on C/C++, CUDA, embedded Linux, and full-stack apps, and I am learning RISC-V RTL design and edge AI.
 
 ## ✨ Site features
 
@@ -40,8 +40,8 @@ I'm a B.Tech student in **Electronics & Communication Engineering (AI & ML)** at
 | Project | What it is | Status |
 | --- | --- | --- |
 | [CUDA Matrix & Image Processing](https://github.com/krhrishabh14/High-Performance-CUDA-Accelerated-Matrix-Image-Processing-Library) | GPU kernels for GEMM, convolution and reduction | Available |
-| [Ink n Lens](https://github.com/krhrishabh14/INK-N-LENS-BY-SARVAM-AI) | Books and PDFs turned into stories, quizzes and narration | [Live](https://ink-n-lens-by-sarvam-ai.vercel.app) |
-| [Linux PCIe / Char Driver](https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver) | Kernel module simulating GPU-host communication | Available |
+| [Ink n Lens](https://github.com/krhrishabh14/INK-N-LENS) | Books and PDFs turned into stories, quizzes and narration | [Live](https://ink-n-lens.vercel.app) |
+| [Linux Character Driver](https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver) | Kernel module with a buffer-backed character device | Basic version |
 | [RISC-V with Vector Unit](https://github.com/krhrishabh14/RISC-V-Microprocessor-with-Custom-Vector-Processing-Unit-VPU-) | SystemVerilog core for matrix acceleration | In progress |
 | [Jetson Edge Vision](https://github.com/krhrishabh14/Low-Latency-Edge-Vision-Pipeline-on-Jetson-Nano-Orin) | C++ / TensorRT detection pipeline | In progress |
 | [Hybrid Graph-Vector RAG](https://github.com/krhrishabh14/Hybrid-Graph-Vector-RAG-Engine-with-Automated-Evaluation-LLM-Backend) | Retrieval over vectors and a knowledge graph | In progress |

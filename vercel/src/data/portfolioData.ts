@@ -224,7 +224,7 @@ export const SKILLS_DATA: SkillItem[] = [
   },
   {
     "name": "Embedded Linux & Device Drivers",
-    "highlight": "Character device driver with DMA buffers, IRQs and ioctl",
+    "highlight": "Character device driver with a kernel buffer and safe user-space copies",
     "category": "engineering"
   },
   {
@@ -298,28 +298,28 @@ export const PROJECTS_DATA: Project[] = [
       "Sarvam AI"
     ],
     "category": "Applied AI",
-    "githubUrl": "https://github.com/krhrishabh14/INK-N-LENS-BY-SARVAM-AI",
+    "githubUrl": "https://github.com/krhrishabh14/INK-N-LENS",
     "featured": true,
     "status": "Live Beta",
-    "liveUrl": "https://ink-n-lens-by-sarvam-ai.vercel.app"
+    "liveUrl": "https://ink-n-lens.vercel.app"
   },
   {
     "id": "pcie-driver",
-    "title": "Linux PCIe / Char Device Driver",
+    "title": "Linux Character Device Driver",
     "tagline": "Kernel module simulating GPU-host communication",
-    "description": "Character device driver in C with DMA buffers, interrupt handling and ioctl control.",
-    "fullOverview": "A Linux kernel module that simulates GPU and host interaction through a character device.",
+    "description": "Character device driver in C that reads and writes a 4 KB kernel buffer.",
+    "fullOverview": "A Linux kernel module that creates a character device. PCIe support is planned.",
     "architectureDetails": [
-      "open, read, write, ioctl and release file operations",
-      "Coherent DMA buffer allocation",
-      "Software-triggered IRQ handling",
-      "Spinlock and mutex concurrency control"
+      "Published: open, read, write and release file operations",
+      "Published: safe copies between user and kernel space",
+      "Planned: locking and ioctl control",
+      "Planned: PCI driver tested with a QEMU virtual device"
     ],
     "tags": [
       "C",
       "Linux Kernel",
-      "DMA",
-      "IRQ"
+      "Kernel Module",
+      "Character Device"
     ],
     "category": "Systems",
     "githubUrl": "https://github.com/krhrishabh14/Custom-Linux-Kernel-Module-PCIe-Char-Device-Driver",
